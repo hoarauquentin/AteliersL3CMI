@@ -735,5 +735,170 @@
       "SIG",
       "TP3 : SIG avec R"
     ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html",
+    "href": "CMI-LSE-Projet.html",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "",
+    "text": "1. Choisir une question\nLe projet consiste à répondre à une question de la forme : quel est l’impact de A sur B ? Par exemple : quel est l’impact du nombre de bornes de recharge sur les achats de voitures électriques ? Pour y répondre, chaque étudiant trouve deux bases de données différentes, l’une qui mesure A et l’autre qui mesure B, les apparie pour construire une seule base, puis analyse cette base : statistiques descriptives sur A, sur B, sur la relation entre A et B, et enfin un modèle économétrique qui répond à la question.\nLe projet est un travail individuel. Il mobilise l’ensemble des TP : organisation d’un projet et Quarto (TP1), jointures (TP2), graphiques (TP3), statistiques descriptives (TP4), démarche question → données → réponse (TP5 et TP6) et régressions (TP7).\nComme pour les TP, créer un projet RStudio Projet avec les sous-dossiers code, data et figures. L’analyse est rédigée dans code/Projet.qmd et les chemins sont construits avec here().\nUne bonne question :\nLe sujet est libre. Quelques pistes, avec des sources possibles :",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#choisir-une-question",
+    "href": "CMI-LSE-Projet.html#choisir-une-question",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "",
+    "text": "définit précisément A (la cause supposée) et B (le résultat) : « le nombre de points de recharge pour 1 000 habitants » plutôt que « les bornes » ;\nprécise l’unité d’observation (pays, région, département, commune, entreprise, individu) et la période étudiée ;\ns’accompagne d’une hypothèse : le signe attendu de l’effet de A sur B et le mécanisme qui l’expliquerait ;\nest réaliste : A et B doivent être disponibles pour les mêmes unités, à la même période, dans deux bases que l’on peut relier.\n\n\n\n\n\n\n\n\nQuestion\nDiagnostic\n\n\n\n\nQuel est l’impact de l’écologie sur l’économie ?\nTrop vague : ni A ni B ne sont mesurables\n\n\nQuel est l’impact du PIB par habitant sur les émissions de CO2 par habitant, dans les pays du monde en 2022 ?\nBonne question, mais les deux variables sont dans la même base OWID : il faut prendre le PIB dans une autre source\n\n\nQuel est l’impact du nombre de points de recharge sur la part des voitures électriques dans le parc automobile, dans les départements français en 2024 ?\nBonne question\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\nB\nUnité\nSources possibles\n\n\n\n\nPoints de recharge pour véhicules électriques\nPart des voitures électriques dans le parc\nDépartement ou commune\nBase nationale des IRVE (data.gouv.fr) ; parc de véhicules (SDES)\n\n\nRevenu médian\nPart des voitures électriques, ou vote écologiste\nCommune\nFilosofi (Insee) ; SDES ou résultats électoraux (ministère de l’Intérieur)\n\n\nInstallations éoliennes ou photovoltaïques\nPrix de l’immobilier\nCommune\nRegistre des installations de production (ODRE) ; DVF (data.gouv.fr)\n\n\nTempérature\nConsommation d’électricité\nRégion × jour\nMétéo-France (data.gouv.fr) ; éCO2mix régional (ODRE)\n\n\nPIB par habitant\nÉmissions de CO2 par habitant\nPays × année\nBanque mondiale (DBnomics) ; Our World in Data\n\n\nPrix des carburants\nImmatriculations de voitures neuves par énergie\nPays × année\nEurostat ou Commission européenne (DBnomics) ; Eurostat\n\n\n\n\nLister trois questions possibles. Pour chacune, indiquer A, B, l’unité d’observation, la période et le signe attendu de l’effet.\nRetenir une question et l’écrire sous la forme : « Quel est l’impact de A sur B, dans telles unités, à telle période ? » Préciser l’hypothèse et le mécanisme attendu.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#trouver-les-données",
+    "href": "CMI-LSE-Projet.html#trouver-les-données",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "2. Trouver les données",
+    "text": "2. Trouver les données\nLes deux bases doivent venir de sources différentes (deux producteurs, ou deux jeux de données distincts d’un même producteur). Les sources de référence : data.gouv.fr, Insee, DBnomics (TP6), Eurostat, Our World in Data, ODRE pour l’énergie, SDES pour les transports et l’environnement.\n\nPour chaque base, noter : le producteur, le nom du jeu de données, le lien, la date de téléchargement, l’unité d’observation, la période couverte et la définition exacte de la variable utilisée (unité de mesure comprise).\nImporter les deux bases dans R et enregistrer une copie brute de chacune dans le dossier data. Les fichiers bruts ne sont jamais modifiés à la main : toutes les transformations sont faites dans code/Projet.qmd.\nAfficher la structure de chaque base avec glimpse(). Repérer la ou les colonnes qui identifient une observation (code du pays, code commune, année, etc.).",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#apparier-les-deux-bases",
+    "href": "CMI-LSE-Projet.html#apparier-les-deux-bases",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "3. Apparier les deux bases",
+    "text": "3. Apparier les deux bases\nL’appariement relie chaque observation de la base A à l’observation de la base B qui lui correspond, grâce à une clé commune (TP2). C’est l’étape la plus délicate du projet : un appariement mal fait produit des résultats faux sans message d’erreur. Les problèmes les plus fréquents :\n\nles clés n’ont pas le même format : code ISO à 2 ou 3 lettres, code commune Insee avec ou sans le zéro initial (01001 ou 1001), noms de pays en français dans une base et en anglais dans l’autre ;\nles unités ne sont pas les mêmes : une base par commune, l’autre par département. Il faut alors agréger la base la plus fine avec group_by() et summarise() avant la jointure ;\nles périodes ne coïncident pas : données mensuelles d’un côté, annuelles de l’autre, ou années disponibles différentes ;\nles unités changent dans le temps : fusions de communes, redécoupage des régions en 2016.\n\n\nPréparer chaque base pour qu’elle ait une ligne par unité d’observation (et par période si le projet porte sur plusieurs années) et une colonne par variable. Harmoniser le format des clés. Si une variable doit être rapportée à la population ou à la surface (points de recharge pour 1 000 habitants, par exemple), trouver la variable nécessaire et l’ajouter.\nVérifier que la clé identifie bien une seule ligne dans chaque base, avec count() puis filter(n &gt; 1).\nApparier les deux bases avec inner_join(). Combien d’observations contient la base appariée ? Avec anti_join(), identifier les observations perdues de chaque côté et expliquer pourquoi elles ont été perdues. Les pertes sont-elles aléatoires, ou concernent-elles un type d’unité particulier (petites communes, territoires d’outre-mer, pays pauvres) ?\nEnregistrer la base appariée dans le dossier data avec write_csv(), et construire le tableau de description des variables (nom, description, unité, source).",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
+    "href": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "4. Statistiques descriptives univariées",
+    "text": "4. Statistiques descriptives univariées\nChaque variable est d’abord décrite seule, avec un tableau et un graphique (TP4). Les statistiques sont calculées sur la base appariée : c’est elle qui sert à répondre à la question.\n\n4.1 Les variables de A\n\nPour chaque variable quantitative liée à A, présenter dans un tableau le nombre d’observations, le minimum, le premier quartile, la médiane, la moyenne, le troisième quartile, le maximum et l’écart-type. Pour une variable qualitative, présenter les effectifs et les pourcentages de chaque modalité.\nReprésenter la distribution de A par un graphique adapté : histogramme ou boîte à moustaches pour une variable quantitative, diagramme en barres pour une variable qualitative. Si le projet porte sur plusieurs années, représenter aussi l’évolution de A dans le temps.\nCommenter : ordre de grandeur, dispersion, asymétrie, valeurs extrêmes. Quelles unités ont les valeurs les plus faibles et les plus élevées ? Une transformation en logarithme serait-elle utile ?\n\n\n\n4.2 Les variables de B\n\nMême tableau que pour A, pour chaque variable liée à B.\nMême graphique que pour A.\nMême commentaire que pour A.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
+    "href": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "5. Statistiques descriptives bivariées",
+    "text": "5. Statistiques descriptives bivariées\n\nReprésenter la relation entre A et B par le graphique adapté au type des variables : nuage de points avec la droite de régression (geom_smooth(method = \"lm\")) si A et B sont quantitatives, boîtes à moustaches de B selon les modalités de A si A est qualitative.\nCalculer la corrélation de Pearson et celle de Spearman entre A et B, et tester la significativité avec cor.test(). Si A est qualitative, comparer la moyenne de B entre les groupes.\nRépartir les observations en groupes selon A (ntile(A, 4), par exemple) et présenter la moyenne de B dans chaque groupe, dans un tableau.\nDécrire la relation : son sens, sa forme, son intensité. Quelles observations s’écartent du nuage ? Le résultat correspond-il à l’hypothèse ?\nIdentifier au moins une troisième variable qui pourrait influencer à la fois A et B (revenu, densité de population, taille de l’unité, etc.). La représenter dans le graphique (couleur, facettes) et vérifier si la relation entre A et B change.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#modèle-économétrique",
+    "href": "CMI-LSE-Projet.html#modèle-économétrique",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "6. Modèle économétrique",
+    "text": "6. Modèle économétrique\nLa corrélation ne mesure pas l’impact de A sur B : elle peut venir d’une troisième variable ou d’une causalité inverse (TP6). Le modèle économétrique cherche à isoler l’effet de A en contrôlant les autres déterminants de B :\n\\[B_i = \\beta_0 + \\beta_1 A_i + \\beta_2 X_{1i} + \\dots + \\beta_{k+1} X_{ki} + u_i\\]\noù les \\(X\\) sont les variables de contrôle. Les régressions sont estimées avec feols() et présentées avec etable() (TP7).\n\nEstimer la régression simple de B sur A. Interpréter \\(\\hat{\\beta}_1\\) dans les unités des variables.\nAjouter les variables de contrôle repérées en 5 (v), en justifiant chacune par son lien avec A et avec B. Présenter les modèles successifs dans un même tableau avec etable(), en donnant des noms lisibles aux variables (dict). Comment évolue \\(\\hat{\\beta}_1\\) ? Expliquer cette évolution par le biais de variable omise.\nChoisir la forme fonctionnelle : variables en niveau ou en logarithme, terme quadratique, indicatrices pour une variable qualitative. Justifier le choix par les graphiques des sections 4 et 5, et interpréter \\(\\hat{\\beta}_1\\) en conséquence (en %, en points de pourcentage, en élasticité).\nVérifier la robustesse du résultat : sans les observations atypiques, sur un sous-échantillon, ou avec une autre mesure de A ou de B.\nRépondre à la question en une phrase, appuyée sur le coefficient estimé et sa significativité. Discuter les limites : quelles variables omises pourraient encore biaiser l’estimation, et dans quel sens ? Une causalité inverse est-elle possible ? L’effet mesuré est-il causal ?\n\nPour aller plus loin, si la base appariée couvre plusieurs années pour chaque unité (un panel), des effets fixes contrôlent toutes les caractéristiques des unités qui ne changent pas dans le temps, et tous les chocs communs à une année : feols(B ~ A + X1 | unite + annee, data = base). Le coefficient de A est alors estimé à partir des seules évolutions de A et de B au sein de chaque unité.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#rendu-et-évaluation",
+    "href": "CMI-LSE-Projet.html#rendu-et-évaluation",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "7. Rendu et évaluation",
+    "text": "7. Rendu et évaluation\nLe rendu comprend deux fichiers, déposés sur CEL :\n\nun rapport PDF de 5 à 10 pages, qui suit le plan des sections 1 à 6 : la question et l’hypothèse, les données et l’appariement, les statistiques descriptives univariées et bivariées, le modèle et la réponse, avec ses limites. Les tableaux et graphiques sont intégrés au rapport et commentés ; le code n’y apparaît pas ;\nle fichier source Projet.qmd (ou Projet.Rmd), qui contient tout le code R du projet : import, appariement, statistiques descriptives et régressions. Il doit se compiler sans erreur après un redémarrage de R (Session &gt; Restart R), avec les données du dossier data, et produire tous les tableaux et graphiques du rapport.\n\nLe rapport peut être obtenu en compilant directement le fichier source en PDF (format: pdf, avec echo: false pour masquer le code).\nLa soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :\n\n\n\nPartie\nDurée\n\n\n\n\nPrésentation du projet LSE\n5 min\n\n\nPrésentation du projet SIG\n5 min\n\n\nQuestions sur les deux projets\n5 min\n\n\n\nLes critères d’évaluation :\n\nla question : précise, réaliste, accompagnée d’une hypothèse ;\nles données : sources documentées, appariement correct, pertes d’observations expliquées ;\nles statistiques descriptives : tableaux et graphiques adaptés au type des variables, lisibles (titres, axes avec unités, sources) et commentés ;\nle modèle : choix des contrôles et de la forme fonctionnelle justifiés, coefficients interprétés économiquement, limites discutées ;\nla reproductibilité : le fichier source se compile sans erreur et sans intervention manuelle ;\nla soutenance : clarté, respect des 5 minutes, réponses aux questions.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html",
+    "href": "CMI-SIG-Projet.html",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "",
+    "text": "1. Choisir une vidéo et une carte\nPlan Carte est une série de vidéos des Échos, présentée par Jules Grandin, qui explique l’économie et la géographie par les cartes : la fermeture des bars-tabac, la carte des kebabs à Paris, l’implantation de McDonald’s en France, etc. Chaque vidéo s’appuie sur quelques cartes construites à partir de données, souvent publiques.\nLe projet consiste à choisir une vidéo, choisir une carte de cette vidéo, et la refaire en retrouvant les données, exactes ou similaires. La carte est réalisée deux fois : une fois avec QGIS (TP1 et TP2), une fois avec R (TP3). Le projet est un travail individuel.\nToutes les cartes ne se valent pas pour ce projet. Une bonne carte à refaire :\nQuelques vidéos de la série, avec des pistes de données :",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#choisir-une-vidéo-et-une-carte",
+    "href": "CMI-SIG-Projet.html#choisir-une-vidéo-et-une-carte",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "",
+    "text": "représente des données que l’on peut retrouver : base publique (Insee, data.gouv.fr, IGN), OpenStreetMap, données d’une entreprise publiées en open data ;\ndemande un vrai travail de SIG : jointure entre une table et un fond de carte, comptage de points dans des polygones, calcul de densité ou de distance, zone tampon, etc. ;\nn’est pas une simple carte de localisation (un pays coloré sur un planisphère).\n\n\n\n\n\n\n\n\n\n\nVidéo\nCarte possible\nPistes de données\n\n\n\n\nCe que révèle la carte des cimetières français\nCimetières de France, par commune\nOpenStreetMap (landuse=cemetery)\n\n\nPourquoi 20 000 bars-tabac ont fermé en 25 ans\nBars-tabac ou débits de boissons par commune\nBase Sirene (code APE), Base permanente des équipements (Insee), OpenStreetMap\n\n\nPourquoi La Poste supprime 7 boîtes aux lettres par jour\nBoîtes aux lettres de rue\nOpen data de La Poste (data.gouv.fr), OpenStreetMap (amenity=post_box)\n\n\nCe que la baguette tradition raconte de la France\nBoulangeries par commune\nBase Sirene (code APE 10.71C), Base permanente des équipements\n\n\nCe que les 8 521 bancs publics révèlent de Paris\nBancs publics à Paris\nParis Data, OpenStreetMap (amenity=bench)\n\n\nPourquoi la France construit cinq ronds-points par jour\nDensité de ronds-points\nOpenStreetMap (junction=roundabout)\n\n\nPourquoi y a-t-il 34 875 communes en France ?\nTaille ou population des communes\nAdmin Express (IGN), recensement de la population (Insee)\n\n\nComment Airbnb a submergé la France\nLogements Airbnb dans une ville\nInside Airbnb\n\n\nPourquoi il n’y a pas de péage en Bretagne ?\nAutoroutes et gares de péage\nOpenStreetMap (highway=motorway, barrier=toll_booth)\n\n\nCe que la carte des kebabs révèle de Paris\nKebabs à Paris, par arrondissement\nOpenStreetMap (cuisine=kebab), base Sirene\n\n\nFaut-il encore construire des prisons ?\nÉtablissements pénitentiaires et surpopulation\nMinistère de la Justice (data.gouv.fr)\n\n\nLes cinq villages qui se rêvent au centre de la France\nCentre géographique de la France\nAdmin Express (IGN), calcul de centroïde\n\n\nComment McDo a quadrillé la France\nRestaurants McDonald’s et distance au plus proche\nOpenStreetMap (brand=McDonald's)\n\n\n\n\nRegarder plusieurs vidéos de la série. En retenir une, et choisir dans cette vidéo une carte à refaire. Faire une capture de la carte d’origine, en notant la vidéo et le minutage.\nDécrire la carte d’origine : que représente-t-elle (variable, unité, date) ? À quelle échelle (monde, France, région, ville) ? Quel type de représentation est utilisé (points, symboles proportionnels, carte choroplèthe, carte de chaleur, lignes) ? Quel message la carte transmet-elle ?",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#trouver-les-données",
+    "href": "CMI-SIG-Projet.html#trouver-les-données",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "2. Trouver les données",
+    "text": "2. Trouver les données\nLes données de la vidéo ne sont pas toujours citées, ou pas toujours accessibles. On cherche alors des données similaires : la même variable à une autre date, une variable proche, une autre source. Ce qui compte, c’est de documenter les choix et les écarts avec la carte d’origine.\nSources utiles :\n\nfonds de carte : Admin Express (IGN) pour les communes, départements et régions ; Natural Earth pour les pays du monde ;\ndonnées statistiques : Insee (recensement, Base permanente des équipements, Filosofi), base Sirene des entreprises, data.gouv.fr ;\nOpenStreetMap : extension QuickOSM dans QGIS, package osmdata dans R, ou Overpass Turbo pour tester une requête.\n\n\nTrouver les données nécessaires : la ou les variables représentées, et le fond de carte. Pour chaque source, noter le producteur, le lien, la date de téléchargement et la date des données.\nLes données sont-elles exactement celles de la vidéo ? Sinon, en quoi diffèrent-elles (date, définition, couverture, source) ? Quelles conséquences peut-on attendre sur la carte ?\nPréparer les données : vérifier le système de coordonnées de chaque couche et les reprojeter dans un même système (Lambert 93, EPSG:2154, pour la France métropolitaine) ; faire les jointures, les comptages ou les calculs nécessaires (par exemple, nombre de boulangeries pour 10 000 habitants par commune). Enregistrer les couches préparées dans un GeoPackage.",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#la-carte-avec-qgis",
+    "href": "CMI-SIG-Projet.html#la-carte-avec-qgis",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "3. La carte avec QGIS",
+    "text": "3. La carte avec QGIS\n\nConstruire la carte dans QGIS en reprenant le plus fidèlement possible la carte d’origine : type de représentation, variable, discrétisation, couleurs, emprise.\nFaire la mise en page dans le composeur d’impression : titre, légende, échelle, orientation si nécessaire, source des données et auteurs.\nExporter la carte en PDF ou en PNG depuis le composeur (pas de capture d’écran). Enregistrer le projet QGIS (.qgz).",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#la-carte-avec-r",
+    "href": "CMI-SIG-Projet.html#la-carte-avec-r",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "4. La carte avec R",
+    "text": "4. La carte avec R\nLa même carte est refaite avec R, à partir des mêmes données, avec les packages sf et ggplot2 (geom_sf()) ou tmap (TP3). Tout le code est rédigé dans un fichier Carte.qmd (ou Carte.Rmd), qui doit permettre de refaire la carte du début à la fin : import des données, préparation, carte, export.\n\nImporter les données avec st_read() (ou osmdata pour OpenStreetMap). Vérifier le système de coordonnées avec st_crs() et reprojeter si nécessaire avec st_transform().\nRefaire les traitements de la section 2 (iii) dans R : jointures attributaires (left_join()), jointures spatiales (st_join()), comptages (group_by() et summarise()), calculs de surface ou de distance (st_area(), st_distance()), etc. Vérifier que les résultats sont identiques à ceux obtenus avec QGIS.\nConstruire la carte : même type de représentation, même discrétisation, mêmes couleurs que la carte QGIS. Ajouter titre, légende, source et, avec ggplot2, une échelle (annotation_scale() du package ggspatial).\nExporter la carte avec ggsave() (ou tmap_save()) dans le dossier figures.",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#comparer-les-cartes",
+    "href": "CMI-SIG-Projet.html#comparer-les-cartes",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "5. Comparer les cartes",
+    "text": "5. Comparer les cartes\n\nPrésenter côte à côte la carte d’origine, la carte QGIS et la carte R.\nQuelles différences observe-t-on avec la carte d’origine ? Viennent-elles des données (date, source, définition) ou des choix de représentation (discrétisation, couleurs, échelle) ? Le message de la carte d’origine est-il confirmé ?\nQuels choix de la carte d’origine discuter ou améliorer ? Par exemple : effectifs bruts plutôt que rapportés à la population, discrétisation qui exagère les contrastes, couleurs peu lisibles.\nComparer les deux outils : quelles étapes ont été plus simples avec QGIS, lesquelles avec R ? Laquelle des deux cartes est la plus facile à mettre à jour avec des données plus récentes ?",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-Projet.html#rendu-et-évaluation",
+    "href": "CMI-SIG-Projet.html#rendu-et-évaluation",
+    "title": "Projet : refaire une carte de Plan Carte",
+    "section": "6. Rendu et évaluation",
+    "text": "6. Rendu et évaluation\nLe rendu comprend deux fichiers, déposés sur CEL :\n\nun rapport PDF de 5 à 10 pages, qui suit le plan des sections 1 à 5 : la vidéo et la carte d’origine (avec sa capture), les données et leurs écarts avec l’original, la carte QGIS, la carte R et la comparaison. Les cartes sont insérées à partir de leurs exports (pas de capture d’écran) ;\nle fichier source Carte.qmd (ou Carte.Rmd) de la partie R (section 4). Il doit se compiler sans erreur après un redémarrage de R (Session &gt; Restart R), avec les données du dossier data, et produire la carte R du rapport.\n\nLa soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :\n\n\n\nPartie\nDurée\n\n\n\n\nPrésentation du projet LSE\n5 min\n\n\nPrésentation du projet SIG\n5 min\n\n\nQuestions sur les deux projets\n5 min\n\n\n\nLes critères d’évaluation :\n\nle choix de la carte : intérêt de la carte et du travail de SIG qu’elle demande ;\nles données : sources documentées, écarts avec la vidéo identifiés et discutés ;\nla fidélité des deux cartes à la carte d’origine ;\nla qualité cartographique : représentation adaptée à la variable, légende, échelle, source, lisibilité ;\nla reproductibilité : le fichier source de la partie R se compile sans erreur et sans intervention manuelle ;\nla soutenance : clarté, respect des 5 minutes, réponses aux questions.",
+    "crumbs": [
+      "SIG",
+      "Projet : refaire une carte de *Plan Carte*"
+    ]
   }
 ]
