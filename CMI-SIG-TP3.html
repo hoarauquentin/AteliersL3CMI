@@ -445,16 +445,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#premières-cartes" id="toc-premières-cartes" class="nav-link active" data-scroll-target="#premières-cartes">1. Premières cartes</a></li>
   <li><a href="#opérations-sur-les-attributs" id="toc-opérations-sur-les-attributs" class="nav-link" data-scroll-target="#opérations-sur-les-attributs">2. Opérations sur les attributs</a></li>
-  <li><a href="#opération-sur-les-données-spatiales" id="toc-opération-sur-les-données-spatiales" class="nav-link" data-scroll-target="#opération-sur-les-données-spatiales">3. Opération sur les données spatiales</a>
-  <ul class="collapse">
-  <li><a href="#opérations-sur-les-vecteurs" id="toc-opérations-sur-les-vecteurs" class="nav-link" data-scroll-target="#opérations-sur-les-vecteurs">3.1 Opérations sur les vecteurs</a></li>
-  </ul></li>
-  <li><a href="#opérations-sur-les-rasters" id="toc-opérations-sur-les-rasters" class="nav-link" data-scroll-target="#opérations-sur-les-rasters">3.2 Opérations sur les rasters</a></li>
-  <li><a href="#opérations-sur-les-géométries" id="toc-opérations-sur-les-géométries" class="nav-link" data-scroll-target="#opérations-sur-les-géométries">4. Opérations sur les géométries</a>
-  <ul class="collapse">
-  <li><a href="#opérations-sur-les-vecteurs-1" id="toc-opérations-sur-les-vecteurs-1" class="nav-link" data-scroll-target="#opérations-sur-les-vecteurs-1">4.1 Opérations sur les vecteurs</a></li>
-  <li><a href="#opérations-sur-les-rasters-1" id="toc-opérations-sur-les-rasters-1" class="nav-link" data-scroll-target="#opérations-sur-les-rasters-1">4.2 Opérations sur les rasters</a></li>
-  </ul></li>
+  <li><a href="#opération-sur-les-données-spatiales" id="toc-opération-sur-les-données-spatiales" class="nav-link" data-scroll-target="#opération-sur-les-données-spatiales">3. Opération sur les données spatiales</a></li>
+  <li><a href="#opérations-sur-les-géométries" id="toc-opérations-sur-les-géométries" class="nav-link" data-scroll-target="#opérations-sur-les-géométries">4. Opérations sur les géométries</a></li>
   <li><a href="#application-rapprochement-de-base-par-distances" id="toc-application-rapprochement-de-base-par-distances" class="nav-link" data-scroll-target="#application-rapprochement-de-base-par-distances">5. Application : rapprochement de base par distances</a></li>
   </ul>
 </nav>
@@ -484,21 +476,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Chargez les libraries suivantes :</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("spDataLarge", repos = "https://geocompr.r-universe.dev")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("remotes")</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#remotes::install_github("r-tmap/tmap")</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stars)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spData)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spDataLarge)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#remotes::install_github("r-tmap/tmap")</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("remotes")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#remotes::install_github("r-tmap/tmap")</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spData)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stargazer)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="premières-cartes" class="level2">
 <h2 class="anchored" data-anchor-id="premières-cartes">1. Premières cartes</h2>
@@ -517,12 +504,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>rajouter la carte le l’Inde en grisant son contour</li>
 <li>créer le centroide de l’inde et rajouter sur la carte une étiquette “Inde” à la coordonnée du centroide du pays</li>
 </ul>
-<ol start="4" type="1">
-<li>Créer un raster de 10x10 pixels avec la commande <code>rast</code>, dont les niveaux avec des valeurs aléatoires allant de 0 à 10 (avec la commande <code>runif</code>). Tracez ce raster avec <code>geom_raster.</code></li>
-</ol>
-<ol start="5" type="1">
-<li>Chargez le fichier <code>raster/nlcd.tif</code> du package <code>spDataLarge</code> à l’aide de la commande. Décrire cet objet. Utiliser la fonction <code>plot</code>. Enfin, convertir le raster en objet du package <code>stars</code> et décrire le résultat.</li>
-</ol>
 </section>
 <section id="opérations-sur-les-attributs" class="level2">
 <h2 class="anchored" data-anchor-id="opérations-sur-les-attributs">2. Opérations sur les attributs</h2>
@@ -556,16 +537,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Calculez le changement du nombre de résidents vivant en dessous du seuil de pauvreté entre 2010 et 2015 pour chaque État. (Astuce : voir <code>?us_states_df</code> pour la documentation sur les colonnes du seuil de pauvreté.) Bonus : Calculez le changement en pourcentage des résidents vivant en dessous du seuil de pauvreté dans chaque État.</p></li>
 <li><p>Quelle était la population minimale, moyenne et maximale des personnes vivant en dessous du seuil de pauvreté en 2015 pour chaque région ? Bonus : Quelle est la région où l’augmentation du nombre de personnes vivant en dessous du seuil de pauvreté est la plus importante ?</p></li>
 </ol>
-<ol start="15" type="1">
-<li><p>Créez un raster <code>grain</code> vide avec neuf lignes et colonnes et une résolution de 0,5 degré décimal (WGS84). Remplissez-le avec des nombres aléatoires. Extraire les valeurs des quatre cellules de coin.</p></li>
-<li><p>Quelle est la classe la plus courante de notre exemple de raster <code>grain</code> ?</p></li>
-<li><p>Tracez l’histogramme et la boîte à moustaches du fichier <code>dem.tif</code> du package <strong>spDataLarge</strong> (<code>system.file("raster/dem.tif", package = "spDataLarge")</code>).</p></li>
-</ol>
 </section>
 <section id="opération-sur-les-données-spatiales" class="level2">
 <h2 class="anchored" data-anchor-id="opération-sur-les-données-spatiales">3. Opération sur les données spatiales</h2>
-<section id="opérations-sur-les-vecteurs" class="level3">
-<h3 class="anchored" data-anchor-id="opérations-sur-les-vecteurs">3.1 Opérations sur les vecteurs</h3>
 <ol type="1">
 <li>Utiliser les jeux de données <code>nz</code> et <code>nz_height</code> du package <code>spData</code>. Combien de ces points élevés la région de Canterbury contient-elle ?</li>
 </ol>
@@ -584,23 +558,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Bonus :</strong> créez une ligne droite allant du centroïde du district de Columbia près de la côte Est au centroïde de la Californie près de la côte Ouest des États-Unis (astuce : les fonctions <code>st_centroid()</code>, <code>st_union()</code> et <code>st_cast()</code> peuvent aider) et identifiez quels États cette longue ligne est.</p>
 </section>
-</section>
-<section id="opérations-sur-les-rasters" class="level2">
-<h2 class="anchored" data-anchor-id="opérations-sur-les-rasters">3.2 Opérations sur les rasters</h2>
-<ol start="5" type="1">
-<li><p>Utilisez <code>dem = rast(system.file("raster/dem.tif", package = "spDataLarge"))</code>, et reclassifiez l’élévation en trois classes : basse (&lt;300), moyenne et haute (&gt;500). Ensuite, lisez le raster NDVI (<code>ndvi = rast(system.file("raster/ndvi.tif", package = "spDataLarge"))</code>) et calculez la moyenne du NDVI et de l’élévation pour chaque classe d’altitude.</p></li>
-<li><p>Appliquez un filtre de détection de lignes à <code>rast(system.file("ex/logo.tif", package = "terra"))</code>. Tracez le résultat. Astuce : Lisez <code>?terra::focal()</code>.</p></li>
-</ol>
-<p>7 Calculez l’indice d’eau normalisé (NDWI ; <code>(green - nir)/(green + nir)</code>) d’une image Landsat. Utilisez l’image Landsat fournie par le package <strong>spDataLarge</strong> (<code>system.file("raster/landsat.tif", package = "spDataLarge")</code>). Calculez également une corrélation entre le NDVI et le NDWI pour cette région (astuce : vous pouvez utiliser la fonction <code>layerCor()</code>).</p>
-<ol start="8" type="1">
-<li><p>Un message sur <a href="https://stackoverflow.com/questions/35555709/global-raster-of-geographic-distances">StackOverflow</a> montre comment calculer les distances jusqu’à la côte la plus proche en utilisant <code>raster::distance()</code>. Essayez de faire quelque chose de similaire mais avec <code>terra::distance()</code>: récupérez un modèle numérique d’élévation de l’Espagne et calculez un raster qui représente les distances jusqu’à la côte à travers le pays (astuce : utilisez <code>geodata::elevation_30s()</code>). Convertissez les distances résultantes de mètres en kilomètres. Note : il peut être judicieux d’augmenter la taille de cellule du raster d’entrée pour réduire le temps de calcul lors de cette opération (<code>aggregate()</code>).</p></li>
-<li><p>Essayez de modifier l’approche utilisée dans l’exercice ci-dessus en pondérant le raster de distance avec le raster d’élévation ; chaque tranche de 100 mètres d’altitude devrait augmenter la distance jusqu’à la côte de 10 km. Ensuite, calculez et visualisez la différence entre le raster créé en utilisant la distance euclidienne (E7) et le raster pondéré par l’élévation.</p></li>
-</ol>
-</section>
 <section id="opérations-sur-les-géométries" class="level2">
 <h2 class="anchored" data-anchor-id="opérations-sur-les-géométries">4. Opérations sur les géométries</h2>
-<section id="opérations-sur-les-vecteurs-1" class="level3">
-<h3 class="anchored" data-anchor-id="opérations-sur-les-vecteurs-1">4.1 Opérations sur les vecteurs</h3>
 <ol type="1">
 <li>Générez et tracez des versions simplifiées de l’ensemble de données <code>nz</code>. Expérimentez avec différentes valeurs de <code>keep</code> (allant de 0,5 à 0,00005) pour <code>ms_simplify()</code> et <code>dTolerance</code> (de 100 à 100 000) pour <code>st_simplify()</code>.</li>
 </ol>
@@ -640,13 +599,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Utilisez les opérateurs de sous-ensemble de base.</li>
 <li>Utilisez un objet intermédiaire créé avec <code>st_intersection()</code>.</li>
 </ul>
-</section>
-<section id="opérations-sur-les-rasters-1" class="level3">
-<h3 class="anchored" data-anchor-id="opérations-sur-les-rasters-1">4.2 Opérations sur les rasters</h3>
-<ol start="7" type="1">
-<li>Lisez le fichier srtm.tif dans R (<code>srtm = rast(system.file("raster/srtm.tif", package = "spDataLarge"))</code>). Ce raster a une résolution de 0,00083 par 0,00083 degrés. Modifiez sa résolution en 0,01 par 0,01 degrés en utilisant toutes les méthodes disponibles dans le package <strong>terra</strong>. Visualisez les résultats. Pouvez-vous remarquer des différences entre les résultats de ces méthodes de rééchantillonnage ?</li>
-</ol>
-</section>
 </section>
 <section id="application-rapprochement-de-base-par-distances" class="level2">
 <h2 class="anchored" data-anchor-id="application-rapprochement-de-base-par-distances">5. Application : rapprochement de base par distances</h2>

@@ -437,17 +437,11 @@ window.Quarto = {
     <h2 id="toc-title">Table des matières</h2>
    
   <ul>
-  <li><a href="#choisir-une-question" id="toc-choisir-une-question" class="nav-link active" data-scroll-target="#choisir-une-question">1. Choisir une question</a></li>
-  <li><a href="#trouver-les-données" id="toc-trouver-les-données" class="nav-link" data-scroll-target="#trouver-les-données">2. Trouver les données</a></li>
-  <li><a href="#apparier-les-deux-bases" id="toc-apparier-les-deux-bases" class="nav-link" data-scroll-target="#apparier-les-deux-bases">3. Apparier les deux bases</a></li>
-  <li><a href="#statistiques-descriptives-univariées" id="toc-statistiques-descriptives-univariées" class="nav-link" data-scroll-target="#statistiques-descriptives-univariées">4. Statistiques descriptives univariées</a>
-  <ul class="collapse">
-  <li><a href="#les-variables-de-a" id="toc-les-variables-de-a" class="nav-link" data-scroll-target="#les-variables-de-a">4.1 Les variables de A</a></li>
-  <li><a href="#les-variables-de-b" id="toc-les-variables-de-b" class="nav-link" data-scroll-target="#les-variables-de-b">4.2 Les variables de B</a></li>
-  </ul></li>
-  <li><a href="#statistiques-descriptives-bivariées" id="toc-statistiques-descriptives-bivariées" class="nav-link" data-scroll-target="#statistiques-descriptives-bivariées">5. Statistiques descriptives bivariées</a></li>
-  <li><a href="#modèle-économétrique" id="toc-modèle-économétrique" class="nav-link" data-scroll-target="#modèle-économétrique">6. Modèle économétrique</a></li>
-  <li><a href="#rendu-et-évaluation" id="toc-rendu-et-évaluation" class="nav-link" data-scroll-target="#rendu-et-évaluation">7. Rendu et évaluation</a></li>
+  <li><a href="#question-et-données" id="toc-question-et-données" class="nav-link active" data-scroll-target="#question-et-données">1. Question et données</a></li>
+  <li><a href="#appariement" id="toc-appariement" class="nav-link" data-scroll-target="#appariement">2. Appariement</a></li>
+  <li><a href="#statistiques-descriptives" id="toc-statistiques-descriptives" class="nav-link" data-scroll-target="#statistiques-descriptives">3. Statistiques descriptives</a></li>
+  <li><a href="#modèle-économétrique" id="toc-modèle-économétrique" class="nav-link" data-scroll-target="#modèle-économétrique">4. Modèle économétrique</a></li>
+  <li><a href="#rendu-et-évaluation" id="toc-rendu-et-évaluation" class="nav-link" data-scroll-target="#rendu-et-évaluation">5. Rendu et évaluation</a></li>
   </ul>
 </nav>
     </div>
@@ -474,45 +468,12 @@ window.Quarto = {
 </header>
 
 
-<p>Le projet consiste à répondre à une question de la forme : <strong>quel est l’impact de A sur B ?</strong> Par exemple : quel est l’impact du nombre de bornes de recharge sur les achats de voitures électriques ? Pour y répondre, chaque étudiant trouve <strong>deux bases de données différentes</strong>, l’une qui mesure A et l’autre qui mesure B, les <strong>apparie</strong> pour construire une seule base, puis analyse cette base : statistiques descriptives sur A, sur B, sur la relation entre A et B, et enfin un modèle économétrique qui répond à la question.</p>
-<p>Le projet est un <strong>travail individuel</strong>. Il mobilise l’ensemble des TP : organisation d’un projet et Quarto (TP1), jointures (TP2), graphiques (TP3), statistiques descriptives (TP4), démarche question → données → réponse (TP5 et TP6) et régressions (TP7).</p>
-<p>Comme pour les TP, créer un projet RStudio <code>Projet</code> avec les sous-dossiers <code>code</code>, <code>data</code> et <code>figures</code>. L’analyse est rédigée dans <code>code/Projet.qmd</code> et les chemins sont construits avec <code>here()</code>.</p>
-<section id="choisir-une-question" class="level2">
-<h2 class="anchored" data-anchor-id="choisir-une-question">1. Choisir une question</h2>
-<p>Une bonne question :</p>
-<ul>
-<li>définit précisément <strong>A</strong> (la cause supposée) et <strong>B</strong> (le résultat) : « le nombre de points de recharge pour 1 000 habitants » plutôt que « les bornes » ;</li>
-<li>précise l’<strong>unité d’observation</strong> (pays, région, département, commune, entreprise, individu) et la <strong>période</strong> étudiée ;</li>
-<li>s’accompagne d’une <strong>hypothèse</strong> : le signe attendu de l’effet de A sur B et le mécanisme qui l’expliquerait ;</li>
-<li>est réaliste : A et B doivent être disponibles pour les mêmes unités, à la même période, dans deux bases que l’on peut relier.</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Question</th>
-<th>Diagnostic</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Quel est l’impact de l’écologie sur l’économie ?</td>
-<td>Trop vague : ni A ni B ne sont mesurables</td>
-</tr>
-<tr class="even">
-<td>Quel est l’impact du PIB par habitant sur les émissions de CO2 par habitant, dans les pays du monde en 2022 ?</td>
-<td>Bonne question, mais les deux variables sont dans la même base OWID : il faut prendre le PIB dans une autre source</td>
-</tr>
-<tr class="odd">
-<td>Quel est l’impact du nombre de points de recharge sur la part des voitures électriques dans le parc automobile, dans les départements français en 2024 ?</td>
-<td>Bonne question</td>
-</tr>
-</tbody>
-</table>
-<p>Le sujet est libre. Quelques pistes, avec des sources possibles :</p>
+<p>Le projet, <strong>individuel</strong>, consiste à répondre à une question de la forme : <strong>quel est l’impact de A sur B ?</strong> Il faut trouver <strong>deux bases de données de sources différentes</strong>, l’une pour A et l’autre pour B, les <strong>apparier</strong>, puis analyser la base appariée : statistiques descriptives sur A, sur B, sur la relation entre A et B, et un modèle économétrique qui répond à la question.</p>
+<p>Comme pour les TP, créer un projet RStudio <code>Projet</code> avec les sous-dossiers <code>code</code>, <code>data</code> et <code>figures</code>, et travailler dans <code>code/Projet.qmd</code>.</p>
+<section id="question-et-données" class="level2">
+<h2 class="anchored" data-anchor-id="question-et-données">1. Question et données</h2>
+<p>Une bonne question définit précisément A et B (« le nombre de points de recharge pour 1 000 habitants » plutôt que « les bornes »), l’unité d’observation (pays, département, commune, etc.) et la période. Par exemple : quel est l’impact du nombre de points de recharge sur la part des voitures électriques dans le parc, dans les départements français en 2024 ?</p>
+<p>Quelques pistes :</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -530,157 +491,74 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Points de recharge pour véhicules électriques</td>
-<td>Part des voitures électriques dans le parc</td>
-<td>Département ou commune</td>
-<td>Base nationale des IRVE (data.gouv.fr) ; parc de véhicules (SDES)</td>
+<td>Points de recharge</td>
+<td>Part des voitures électriques</td>
+<td>Département</td>
+<td>Base des IRVE (data.gouv.fr) ; parc de véhicules (SDES)</td>
 </tr>
 <tr class="even">
 <td>Revenu médian</td>
-<td>Part des voitures électriques, ou vote écologiste</td>
+<td>Vote écologiste</td>
 <td>Commune</td>
-<td>Filosofi (Insee) ; SDES ou résultats électoraux (ministère de l’Intérieur)</td>
+<td>Filosofi (Insee) ; résultats électoraux (ministère de l’Intérieur)</td>
 </tr>
 <tr class="odd">
-<td>Installations éoliennes ou photovoltaïques</td>
+<td>Éoliennes ou panneaux solaires</td>
 <td>Prix de l’immobilier</td>
 <td>Commune</td>
-<td>Registre des installations de production (ODRE) ; DVF (data.gouv.fr)</td>
+<td>Registre des installations (ODRE) ; DVF (data.gouv.fr)</td>
 </tr>
 <tr class="even">
-<td>Température</td>
-<td>Consommation d’électricité</td>
-<td>Région × jour</td>
-<td>Météo-France (data.gouv.fr) ; éCO2mix régional (ODRE)</td>
-</tr>
-<tr class="odd">
 <td>PIB par habitant</td>
 <td>Émissions de CO2 par habitant</td>
 <td>Pays × année</td>
 <td>Banque mondiale (DBnomics) ; Our World in Data</td>
 </tr>
-<tr class="even">
-<td>Prix des carburants</td>
-<td>Immatriculations de voitures neuves par énergie</td>
-<td>Pays × année</td>
-<td>Eurostat ou Commission européenne (DBnomics) ; Eurostat</td>
-</tr>
 </tbody>
 </table>
 <ol type="i">
-<li><p>Lister trois questions possibles. Pour chacune, indiquer A, B, l’unité d’observation, la période et le signe attendu de l’effet.</p></li>
-<li><p>Retenir une question et l’écrire sous la forme : « Quel est l’impact de A sur B, dans telles unités, à telle période ? » Préciser l’hypothèse et le mécanisme attendu.</p></li>
+<li><p>Écrire la question et l’hypothèse : le signe attendu de l’effet de A sur B, et pourquoi.</p></li>
+<li><p>Trouver les deux bases. Pour chacune, noter le producteur, le lien, la date de téléchargement et la définition exacte des variables (unité comprise). Enregistrer une copie brute dans <code>data</code>.</p></li>
 </ol>
 </section>
-<section id="trouver-les-données" class="level2">
-<h2 class="anchored" data-anchor-id="trouver-les-données">2. Trouver les données</h2>
-<p>Les deux bases doivent venir de <strong>sources différentes</strong> (deux producteurs, ou deux jeux de données distincts d’un même producteur). Les sources de référence : <a href="https://www.data.gouv.fr">data.gouv.fr</a>, <a href="https://www.insee.fr/fr/statistiques">Insee</a>, <a href="https://db.nomics.world">DBnomics</a> (TP6), <a href="https://ec.europa.eu/eurostat/data/database">Eurostat</a>, <a href="https://ourworldindata.org">Our World in Data</a>, <a href="https://opendata.reseaux-energies.fr">ODRE</a> pour l’énergie, <a href="https://www.statistiques.developpement-durable.gouv.fr">SDES</a> pour les transports et l’environnement.</p>
+<section id="appariement" class="level2">
+<h2 class="anchored" data-anchor-id="appariement">2. Appariement</h2>
+<p>L’appariement relie chaque observation de la base A à celle de la base B grâce à une <strong>clé</strong> commune (TP2). Un appariement mal fait donne des résultats faux sans message d’erreur. Pièges fréquents : clés de formats différents (code ISO à 2 ou 3 lettres, code commune <code>01001</code> ou <code>1001</code>), niveaux différents (commune d’un côté, département de l’autre : agréger avec <code>group_by()</code> et <code>summarise()</code>), périodes qui ne coïncident pas.</p>
 <ol type="i">
-<li><p>Pour chaque base, noter : le producteur, le nom du jeu de données, le lien, la date de téléchargement, l’unité d’observation, la période couverte et la définition exacte de la variable utilisée (unité de mesure comprise).</p></li>
-<li><p>Importer les deux bases dans R et enregistrer une copie brute de chacune dans le dossier <code>data</code>. Les fichiers bruts ne sont jamais modifiés à la main : toutes les transformations sont faites dans <code>code/Projet.qmd</code>.</p></li>
-<li><p>Afficher la structure de chaque base avec <code>glimpse()</code>. Repérer la ou les colonnes qui identifient une observation (code du pays, code commune, année, etc.).</p></li>
+<li><p>Mettre chaque base au format une ligne par unité (et par année), harmoniser les clés, et vérifier que la clé est unique avec <code>count()</code>.</p></li>
+<li><p>Apparier avec <code>inner_join()</code>. Combien d’observations reste-t-il ? Avec <code>anti_join()</code>, identifier les observations perdues et expliquer pourquoi.</p></li>
+<li><p>Présenter le tableau de description des variables (nom, description, unité, source).</p></li>
 </ol>
 </section>
-<section id="apparier-les-deux-bases" class="level2">
-<h2 class="anchored" data-anchor-id="apparier-les-deux-bases">3. Apparier les deux bases</h2>
-<p>L’<strong>appariement</strong> relie chaque observation de la base A à l’observation de la base B qui lui correspond, grâce à une <strong>clé</strong> commune (TP2). C’est l’étape la plus délicate du projet : un appariement mal fait produit des résultats faux sans message d’erreur. Les problèmes les plus fréquents :</p>
-<ul>
-<li>les clés n’ont pas le même format : code ISO à 2 ou 3 lettres, code commune Insee avec ou sans le zéro initial (<code>01001</code> ou <code>1001</code>), noms de pays en français dans une base et en anglais dans l’autre ;</li>
-<li>les unités ne sont pas les mêmes : une base par commune, l’autre par département. Il faut alors <strong>agréger</strong> la base la plus fine avec <code>group_by()</code> et <code>summarise()</code> avant la jointure ;</li>
-<li>les périodes ne coïncident pas : données mensuelles d’un côté, annuelles de l’autre, ou années disponibles différentes ;</li>
-<li>les unités changent dans le temps : fusions de communes, redécoupage des régions en 2016.</li>
-</ul>
+<section id="statistiques-descriptives" class="level2">
+<h2 class="anchored" data-anchor-id="statistiques-descriptives">3. Statistiques descriptives</h2>
 <ol type="i">
-<li><p>Préparer chaque base pour qu’elle ait <strong>une ligne par unité d’observation</strong> (et par période si le projet porte sur plusieurs années) et une colonne par variable. Harmoniser le format des clés. Si une variable doit être rapportée à la population ou à la surface (points de recharge pour 1 000 habitants, par exemple), trouver la variable nécessaire et l’ajouter.</p></li>
-<li><p>Vérifier que la clé identifie bien une seule ligne dans chaque base, avec <code>count()</code> puis <code>filter(n &gt; 1)</code>.</p></li>
-<li><p>Apparier les deux bases avec <code>inner_join()</code>. Combien d’observations contient la base appariée ? Avec <code>anti_join()</code>, identifier les observations perdues de chaque côté et expliquer pourquoi elles ont été perdues. Les pertes sont-elles aléatoires, ou concernent-elles un type d’unité particulier (petites communes, territoires d’outre-mer, pays pauvres) ?</p></li>
-<li><p>Enregistrer la base appariée dans le dossier <code>data</code> avec <code>write_csv()</code>, et construire le tableau de description des variables (nom, description, unité, source).</p></li>
-</ol>
-</section>
-<section id="statistiques-descriptives-univariées" class="level2">
-<h2 class="anchored" data-anchor-id="statistiques-descriptives-univariées">4. Statistiques descriptives univariées</h2>
-<p>Chaque variable est d’abord décrite seule, avec un tableau et un graphique (TP4). Les statistiques sont calculées <strong>sur la base appariée</strong> : c’est elle qui sert à répondre à la question.</p>
-<section id="les-variables-de-a" class="level3">
-<h3 class="anchored" data-anchor-id="les-variables-de-a">4.1 Les variables de A</h3>
-<ol type="i">
-<li><p>Pour chaque variable quantitative liée à A, présenter dans un tableau le nombre d’observations, le minimum, le premier quartile, la médiane, la moyenne, le troisième quartile, le maximum et l’écart-type. Pour une variable qualitative, présenter les effectifs et les pourcentages de chaque modalité.</p></li>
-<li><p>Représenter la distribution de A par un graphique adapté : histogramme ou boîte à moustaches pour une variable quantitative, diagramme en barres pour une variable qualitative. Si le projet porte sur plusieurs années, représenter aussi l’évolution de A dans le temps.</p></li>
-<li><p>Commenter : ordre de grandeur, dispersion, asymétrie, valeurs extrêmes. Quelles unités ont les valeurs les plus faibles et les plus élevées ? Une transformation en logarithme serait-elle utile ?</p></li>
-</ol>
-</section>
-<section id="les-variables-de-b" class="level3">
-<h3 class="anchored" data-anchor-id="les-variables-de-b">4.2 Les variables de B</h3>
-<ol type="i">
-<li><p>Même tableau que pour A, pour chaque variable liée à B.</p></li>
-<li><p>Même graphique que pour A.</p></li>
-<li><p>Même commentaire que pour A.</p></li>
-</ol>
-</section>
-</section>
-<section id="statistiques-descriptives-bivariées" class="level2">
-<h2 class="anchored" data-anchor-id="statistiques-descriptives-bivariées">5. Statistiques descriptives bivariées</h2>
-<ol type="i">
-<li><p>Représenter la relation entre A et B par le graphique adapté au type des variables : nuage de points avec la droite de régression (<code>geom_smooth(method = "lm")</code>) si A et B sont quantitatives, boîtes à moustaches de B selon les modalités de A si A est qualitative.</p></li>
-<li><p>Calculer la corrélation de Pearson et celle de Spearman entre A et B, et tester la significativité avec <code>cor.test()</code>. Si A est qualitative, comparer la moyenne de B entre les groupes.</p></li>
-<li><p>Répartir les observations en groupes selon A (<code>ntile(A, 4)</code>, par exemple) et présenter la moyenne de B dans chaque groupe, dans un tableau.</p></li>
-<li><p>Décrire la relation : son sens, sa forme, son intensité. Quelles observations s’écartent du nuage ? Le résultat correspond-il à l’hypothèse ?</p></li>
-<li><p>Identifier au moins une <strong>troisième variable</strong> qui pourrait influencer à la fois A et B (revenu, densité de population, taille de l’unité, etc.). La représenter dans le graphique (couleur, facettes) et vérifier si la relation entre A et B change.</p></li>
+<li><p><strong>Univariées sur A</strong> : tableau (moyenne, médiane, quartiles, écart-type, min, max ou effectifs par modalité) et graphique de la distribution (histogramme, boîte à moustaches ou barres). Commenter.</p></li>
+<li><p><strong>Univariées sur B</strong> : mêmes tableau, graphique et commentaire.</p></li>
+<li><p><strong>Bivariées</strong> : graphique de B selon A (nuage de points avec <code>geom_smooth(method = "lm")</code>, ou boîtes à moustaches si A est qualitative), corrélations de Pearson et Spearman (<code>cor.test()</code>), moyenne de B par quartile de A (<code>ntile(A, 4)</code>). Le résultat correspond-il à l’hypothèse ?</p></li>
 </ol>
 </section>
 <section id="modèle-économétrique" class="level2">
-<h2 class="anchored" data-anchor-id="modèle-économétrique">6. Modèle économétrique</h2>
-<p>La corrélation ne mesure pas l’impact de A sur B : elle peut venir d’une troisième variable ou d’une causalité inverse (TP6). Le modèle économétrique cherche à isoler l’effet de A en <strong>contrôlant</strong> les autres déterminants de B :</p>
+<h2 class="anchored" data-anchor-id="modèle-économétrique">4. Modèle économétrique</h2>
+<p>Une corrélation ne mesure pas un impact : elle peut venir d’une troisième variable ou d’une causalité inverse. Le modèle cherche à isoler l’effet de A en <strong>contrôlant</strong> les autres déterminants de B :</p>
 <p><span class="math display">\[B_i = \beta_0 + \beta_1 A_i + \beta_2 X_{1i} + \dots + \beta_{k+1} X_{ki} + u_i\]</span></p>
-<p>où les <span class="math inline">\(X\)</span> sont les variables de contrôle. Les régressions sont estimées avec <code>feols()</code> et présentées avec <code>etable()</code> (TP7).</p>
 <ol type="i">
-<li><p>Estimer la régression simple de B sur A. Interpréter <span class="math inline">\(\hat{\beta}_1\)</span> dans les unités des variables.</p></li>
-<li><p>Ajouter les variables de contrôle repérées en 5 (v), en justifiant chacune par son lien avec A et avec B. Présenter les modèles successifs dans un même tableau avec <code>etable()</code>, en donnant des noms lisibles aux variables (<code>dict</code>). Comment évolue <span class="math inline">\(\hat{\beta}_1\)</span> ? Expliquer cette évolution par le biais de variable omise.</p></li>
-<li><p>Choisir la forme fonctionnelle : variables en niveau ou en logarithme, terme quadratique, indicatrices pour une variable qualitative. Justifier le choix par les graphiques des sections 4 et 5, et interpréter <span class="math inline">\(\hat{\beta}_1\)</span> en conséquence (en %, en points de pourcentage, en élasticité).</p></li>
-<li><p>Vérifier la robustesse du résultat : sans les observations atypiques, sur un sous-échantillon, ou avec une autre mesure de A ou de B.</p></li>
-<li><p>Répondre à la question en une phrase, appuyée sur le coefficient estimé et sa significativité. Discuter les limites : quelles variables omises pourraient encore biaiser l’estimation, et dans quel sens ? Une causalité inverse est-elle possible ? L’effet mesuré est-il causal ?</p></li>
+<li><p>Estimer la régression simple de B sur A avec <code>feols()</code>, puis ajouter des variables de contrôle justifiées. Présenter les modèles dans un même tableau avec <code>etable()</code>.</p></li>
+<li><p>Interpréter <span class="math inline">\(\hat{\beta}_1\)</span> économiquement (signe, ordre de grandeur, significativité). Comment évolue-t-il quand on ajoute les contrôles, et pourquoi ?</p></li>
+<li><p>Justifier la forme fonctionnelle (niveau, logarithme, terme quadratique) et vérifier la robustesse (sans les valeurs atypiques, autre mesure de A ou B).</p></li>
+<li><p>Répondre à la question et discuter les limites : l’effet estimé est-il causal ?</p></li>
 </ol>
-<p>Pour aller plus loin, si la base appariée couvre plusieurs années pour chaque unité (un <strong>panel</strong>), des effets fixes contrôlent toutes les caractéristiques des unités qui ne changent pas dans le temps, et tous les chocs communs à une année : <code>feols(B ~ A + X1 | unite + annee, data = base)</code>. Le coefficient de A est alors estimé à partir des seules évolutions de A et de B au sein de chaque unité.</p>
+<p>Avec des données de panel (plusieurs années par unité), on peut ajouter des effets fixes : <code>feols(B ~ A + X1 | unite + annee, data = base)</code>.</p>
 </section>
 <section id="rendu-et-évaluation" class="level2">
-<h2 class="anchored" data-anchor-id="rendu-et-évaluation">7. Rendu et évaluation</h2>
-<p>Le rendu comprend deux fichiers, déposés sur CEL :</p>
+<h2 class="anchored" data-anchor-id="rendu-et-évaluation">5. Rendu et évaluation</h2>
+<p>À déposer sur CEL :</p>
 <ul>
-<li>un <strong>rapport PDF de 5 à 10 pages</strong>, qui suit le plan des sections 1 à 6 : la question et l’hypothèse, les données et l’appariement, les statistiques descriptives univariées et bivariées, le modèle et la réponse, avec ses limites. Les tableaux et graphiques sont intégrés au rapport et commentés ; le code n’y apparaît pas ;</li>
-<li>le <strong>fichier source</strong> <code>Projet.qmd</code> (ou <code>Projet.Rmd</code>), qui contient tout le code R du projet : import, appariement, statistiques descriptives et régressions. Il doit se compiler sans erreur après un redémarrage de R (<code>Session &gt; Restart R</code>), avec les données du dossier <code>data</code>, et produire tous les tableaux et graphiques du rapport.</li>
+<li>un <strong>rapport PDF de 5 à 10 pages</strong> (question, données et appariement, statistiques descriptives, modèle, conclusion), sans code ;</li>
+<li>le <strong>fichier source</strong> <code>Projet.qmd</code> (ou <code>Projet.Rmd</code>), qui contient tout le code et se compile sans erreur avec les données du dossier <code>data</code>.</li>
 </ul>
-<p>Le rapport peut être obtenu en compilant directement le fichier source en PDF (<code>format: pdf</code>, avec <code>echo: false</code> pour masquer le code).</p>
-<p>La soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Partie</th>
-<th>Durée</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Présentation du projet LSE</td>
-<td>5 min</td>
-</tr>
-<tr class="even">
-<td>Présentation du projet SIG</td>
-<td>5 min</td>
-</tr>
-<tr class="odd">
-<td>Questions sur les deux projets</td>
-<td>5 min</td>
-</tr>
-</tbody>
-</table>
-<p>Les critères d’évaluation :</p>
-<ul>
-<li>la <strong>question</strong> : précise, réaliste, accompagnée d’une hypothèse ;</li>
-<li>les <strong>données</strong> : sources documentées, appariement correct, pertes d’observations expliquées ;</li>
-<li>les <strong>statistiques descriptives</strong> : tableaux et graphiques adaptés au type des variables, lisibles (titres, axes avec unités, sources) et commentés ;</li>
-<li>le <strong>modèle</strong> : choix des contrôles et de la forme fonctionnelle justifiés, coefficients interprétés économiquement, limites discutées ;</li>
-<li>la <strong>reproductibilité</strong> : le fichier source se compile sans erreur et sans intervention manuelle ;</li>
-<li>la <strong>soutenance</strong> : clarté, respect des 5 minutes, réponses aux questions.</li>
-</ul>
+<p><strong>Soutenance</strong> en janvier, après les partiels, commune aux projets LSE et SIG : 5 min de présentation du projet LSE, 5 min de présentation du projet SIG, 5 min de questions.</p>
+<p>Critères : précision de la question, qualité de l’appariement, pertinence et lisibilité des statistiques descriptives, interprétation économique du modèle et discussion des limites, reproductibilité du code, soutenance.</p>
 
 
 </section>

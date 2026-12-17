@@ -407,12 +407,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table des matières</h2>
    
   <ul>
-  <li><a href="#choisir-une-vidéo-et-une-carte" id="toc-choisir-une-vidéo-et-une-carte" class="nav-link active" data-scroll-target="#choisir-une-vidéo-et-une-carte">1. Choisir une vidéo et une carte</a></li>
-  <li><a href="#trouver-les-données" id="toc-trouver-les-données" class="nav-link" data-scroll-target="#trouver-les-données">2. Trouver les données</a></li>
-  <li><a href="#la-carte-avec-qgis" id="toc-la-carte-avec-qgis" class="nav-link" data-scroll-target="#la-carte-avec-qgis">3. La carte avec QGIS</a></li>
-  <li><a href="#la-carte-avec-r" id="toc-la-carte-avec-r" class="nav-link" data-scroll-target="#la-carte-avec-r">4. La carte avec R</a></li>
-  <li><a href="#comparer-les-cartes" id="toc-comparer-les-cartes" class="nav-link" data-scroll-target="#comparer-les-cartes">5. Comparer les cartes</a></li>
-  <li><a href="#rendu-et-évaluation" id="toc-rendu-et-évaluation" class="nav-link" data-scroll-target="#rendu-et-évaluation">6. Rendu et évaluation</a></li>
+  <li><a href="#choisir-une-carte" id="toc-choisir-une-carte" class="nav-link active" data-scroll-target="#choisir-une-carte">1. Choisir une carte</a></li>
+  <li><a href="#la-carte-avec-qgis" id="toc-la-carte-avec-qgis" class="nav-link" data-scroll-target="#la-carte-avec-qgis">2. La carte avec QGIS</a></li>
+  <li><a href="#la-carte-avec-r" id="toc-la-carte-avec-r" class="nav-link" data-scroll-target="#la-carte-avec-r">3. La carte avec R</a></li>
+  <li><a href="#comparer" id="toc-comparer" class="nav-link" data-scroll-target="#comparer">4. Comparer</a></li>
+  <li><a href="#rendu-et-évaluation" id="toc-rendu-et-évaluation" class="nav-link" data-scroll-target="#rendu-et-évaluation">5. Rendu et évaluation</a></li>
   </ul>
 </nav>
     </div>
@@ -439,184 +438,91 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="https://www.youtube.com/playlist?list=PLMSqTg60yCbR3SR63lyqF4bOEtdAXfVMl"><em>Plan Carte</em></a> est une série de vidéos des <em>Échos</em>, présentée par Jules Grandin, qui explique l’économie et la géographie par les cartes : la fermeture des bars-tabac, la carte des kebabs à Paris, l’implantation de McDonald’s en France, etc. Chaque vidéo s’appuie sur quelques cartes construites à partir de données, souvent publiques.</p>
-<p>Le projet consiste à <strong>choisir une vidéo, choisir une carte de cette vidéo, et la refaire</strong> en retrouvant les données, exactes ou similaires. La carte est réalisée <strong>deux fois</strong> : une fois avec QGIS (TP1 et TP2), une fois avec R (TP3). Le projet est un <strong>travail individuel</strong>.</p>
-<section id="choisir-une-vidéo-et-une-carte" class="level2">
-<h2 class="anchored" data-anchor-id="choisir-une-vidéo-et-une-carte">1. Choisir une vidéo et une carte</h2>
-<p>Toutes les cartes ne se valent pas pour ce projet. Une bonne carte à refaire :</p>
-<ul>
-<li>représente des données que l’on peut retrouver : base publique (Insee, data.gouv.fr, IGN), OpenStreetMap, données d’une entreprise publiées en open data ;</li>
-<li>demande un vrai travail de SIG : jointure entre une table et un fond de carte, comptage de points dans des polygones, calcul de densité ou de distance, zone tampon, etc. ;</li>
-<li>n’est pas une simple carte de localisation (un pays coloré sur un planisphère).</li>
-</ul>
-<p>Quelques vidéos de la série, avec des pistes de données :</p>
+<p><a href="https://www.youtube.com/playlist?list=PLMSqTg60yCbR3SR63lyqF4bOEtdAXfVMl"><em>Plan Carte</em></a> est une série de vidéos des <em>Échos</em>, présentée par Jules Grandin, qui explique l’économie et la géographie par les cartes. Le projet, <strong>individuel</strong>, consiste à <strong>choisir une vidéo, choisir une de ses cartes, et la refaire</strong> en retrouvant les données, exactes ou similaires. La carte est réalisée <strong>deux fois</strong> : avec QGIS (TP1 et TP2) et avec R (TP3).</p>
+<section id="choisir-une-carte" class="level2">
+<h2 class="anchored" data-anchor-id="choisir-une-carte">1. Choisir une carte</h2>
+<p>Une bonne carte à refaire repose sur des données que l’on peut retrouver et demande un vrai travail de SIG (jointure, comptage de points dans des polygones, densité, distance, zone tampon). Quelques idées :</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Vidéo</th>
-<th>Carte possible</th>
 <th>Pistes de données</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Ce que révèle la carte des cimetières français</td>
-<td>Cimetières de France, par commune</td>
 <td>OpenStreetMap (<code>landuse=cemetery</code>)</td>
 </tr>
 <tr class="even">
 <td>Pourquoi 20 000 bars-tabac ont fermé en 25 ans</td>
-<td>Bars-tabac ou débits de boissons par commune</td>
-<td>Base Sirene (code APE), Base permanente des équipements (Insee), OpenStreetMap</td>
+<td>Base Sirene, Base permanente des équipements (Insee)</td>
 </tr>
 <tr class="odd">
-<td>Pourquoi La Poste supprime 7 boîtes aux lettres par jour</td>
-<td>Boîtes aux lettres de rue</td>
-<td>Open data de La Poste (data.gouv.fr), OpenStreetMap (<code>amenity=post_box</code>)</td>
-</tr>
-<tr class="even">
 <td>Ce que la baguette tradition raconte de la France</td>
-<td>Boulangeries par commune</td>
-<td>Base Sirene (code APE 10.71C), Base permanente des équipements</td>
-</tr>
-<tr class="odd">
-<td>Ce que les 8 521 bancs publics révèlent de Paris</td>
-<td>Bancs publics à Paris</td>
-<td>Paris Data, OpenStreetMap (<code>amenity=bench</code>)</td>
+<td>Base Sirene (code APE 10.71C)</td>
 </tr>
 <tr class="even">
 <td>Pourquoi la France construit cinq ronds-points par jour</td>
-<td>Densité de ronds-points</td>
 <td>OpenStreetMap (<code>junction=roundabout</code>)</td>
 </tr>
 <tr class="odd">
-<td>Pourquoi y a-t-il 34 875 communes en France ?</td>
-<td>Taille ou population des communes</td>
-<td>Admin Express (IGN), recensement de la population (Insee)</td>
-</tr>
-<tr class="even">
 <td>Comment Airbnb a submergé la France</td>
-<td>Logements Airbnb dans une ville</td>
 <td>Inside Airbnb</td>
-</tr>
-<tr class="odd">
-<td>Pourquoi il n’y a pas de péage en Bretagne ?</td>
-<td>Autoroutes et gares de péage</td>
-<td>OpenStreetMap (<code>highway=motorway</code>, <code>barrier=toll_booth</code>)</td>
 </tr>
 <tr class="even">
 <td>Ce que la carte des kebabs révèle de Paris</td>
-<td>Kebabs à Paris, par arrondissement</td>
-<td>OpenStreetMap (<code>cuisine=kebab</code>), base Sirene</td>
-</tr>
-<tr class="odd">
-<td>Faut-il encore construire des prisons ?</td>
-<td>Établissements pénitentiaires et surpopulation</td>
-<td>Ministère de la Justice (data.gouv.fr)</td>
-</tr>
-<tr class="even">
-<td>Les cinq villages qui se rêvent au centre de la France</td>
-<td>Centre géographique de la France</td>
-<td>Admin Express (IGN), calcul de centroïde</td>
+<td>OpenStreetMap (<code>cuisine=kebab</code>)</td>
 </tr>
 <tr class="odd">
 <td>Comment McDo a quadrillé la France</td>
-<td>Restaurants McDonald’s et distance au plus proche</td>
 <td>OpenStreetMap (<code>brand=McDonald's</code>)</td>
 </tr>
 </tbody>
 </table>
+<p>Fonds de carte : <a href="https://geoservices.ign.fr/adminexpress">Admin Express</a> (IGN) pour la France, <a href="https://www.naturalearthdata.com">Natural Earth</a> pour le monde. OpenStreetMap : extension QuickOSM dans QGIS, package <code>osmdata</code> dans R.</p>
 <ol type="i">
-<li><p>Regarder plusieurs vidéos de la série. En retenir une, et choisir dans cette vidéo <strong>une carte</strong> à refaire. Faire une capture de la carte d’origine, en notant la vidéo et le minutage.</p></li>
-<li><p>Décrire la carte d’origine : que représente-t-elle (variable, unité, date) ? À quelle échelle (monde, France, région, ville) ? Quel type de représentation est utilisé (points, symboles proportionnels, carte choroplèthe, carte de chaleur, lignes) ? Quel message la carte transmet-elle ?</p></li>
-</ol>
-</section>
-<section id="trouver-les-données" class="level2">
-<h2 class="anchored" data-anchor-id="trouver-les-données">2. Trouver les données</h2>
-<p>Les données de la vidéo ne sont pas toujours citées, ou pas toujours accessibles. On cherche alors des données <strong>similaires</strong> : la même variable à une autre date, une variable proche, une autre source. Ce qui compte, c’est de documenter les choix et les écarts avec la carte d’origine.</p>
-<p>Sources utiles :</p>
-<ul>
-<li><strong>fonds de carte</strong> : <a href="https://geoservices.ign.fr/adminexpress">Admin Express</a> (IGN) pour les communes, départements et régions ; <a href="https://www.naturalearthdata.com">Natural Earth</a> pour les pays du monde ;</li>
-<li><strong>données statistiques</strong> : <a href="https://www.insee.fr/fr/statistiques">Insee</a> (recensement, Base permanente des équipements, Filosofi), <a href="https://www.data.gouv.fr/fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/">base Sirene</a> des entreprises, <a href="https://www.data.gouv.fr">data.gouv.fr</a> ;</li>
-<li><strong>OpenStreetMap</strong> : extension QuickOSM dans QGIS, package <code>osmdata</code> dans R, ou <a href="https://overpass-turbo.eu">Overpass Turbo</a> pour tester une requête.</li>
-</ul>
-<ol type="i">
-<li><p>Trouver les données nécessaires : la ou les variables représentées, et le fond de carte. Pour chaque source, noter le producteur, le lien, la date de téléchargement et la date des données.</p></li>
-<li><p>Les données sont-elles exactement celles de la vidéo ? Sinon, en quoi diffèrent-elles (date, définition, couverture, source) ? Quelles conséquences peut-on attendre sur la carte ?</p></li>
-<li><p>Préparer les données : vérifier le système de coordonnées de chaque couche et les reprojeter dans un même système (Lambert 93, EPSG:2154, pour la France métropolitaine) ; faire les jointures, les comptages ou les calculs nécessaires (par exemple, nombre de boulangeries pour 10 000 habitants par commune). Enregistrer les couches préparées dans un GeoPackage.</p></li>
+<li><p>Choisir une vidéo et une carte. Faire une capture de la carte d’origine (vidéo et minutage) et la décrire : variable représentée, échelle, type de représentation, message.</p></li>
+<li><p>Trouver les données et le fond de carte, en notant les sources. Si les données diffèrent de celles de la vidéo (date, définition, source), expliquer en quoi.</p></li>
 </ol>
 </section>
 <section id="la-carte-avec-qgis" class="level2">
-<h2 class="anchored" data-anchor-id="la-carte-avec-qgis">3. La carte avec QGIS</h2>
+<h2 class="anchored" data-anchor-id="la-carte-avec-qgis">2. La carte avec QGIS</h2>
 <ol type="i">
-<li><p>Construire la carte dans QGIS en reprenant le plus fidèlement possible la carte d’origine : type de représentation, variable, discrétisation, couleurs, emprise.</p></li>
-<li><p>Faire la mise en page dans le composeur d’impression : titre, légende, échelle, orientation si nécessaire, source des données et auteurs.</p></li>
-<li><p>Exporter la carte en PDF ou en PNG depuis le composeur (pas de capture d’écran). Enregistrer le projet QGIS (<code>.qgz</code>).</p></li>
+<li><p>Préparer les données : reprojeter les couches dans un même système (Lambert 93, EPSG:2154, pour la France) et faire les traitements nécessaires.</p></li>
+<li><p>Reproduire la carte d’origine le plus fidèlement possible (représentation, discrétisation, couleurs, emprise).</p></li>
+<li><p>Mettre en page dans le composeur (titre, légende, échelle, source) et exporter en PDF ou PNG.</p></li>
 </ol>
 </section>
 <section id="la-carte-avec-r" class="level2">
-<h2 class="anchored" data-anchor-id="la-carte-avec-r">4. La carte avec R</h2>
-<p>La même carte est refaite avec R, à partir des mêmes données, avec les packages <code>sf</code> et <code>ggplot2</code> (<code>geom_sf()</code>) ou <code>tmap</code> (TP3). Tout le code est rédigé dans un fichier <code>Carte.qmd</code> (ou <code>Carte.Rmd</code>), qui doit permettre de refaire la carte du début à la fin : import des données, préparation, carte, export.</p>
+<h2 class="anchored" data-anchor-id="la-carte-avec-r">3. La carte avec R</h2>
+<p>Refaire la même carte avec <code>sf</code> et <code>ggplot2</code> (<code>geom_sf()</code>) ou <code>tmap</code>, dans un fichier <code>Carte.qmd</code> (ou <code>Carte.Rmd</code>) qui va de l’import des données à l’export de la carte.</p>
 <ol type="i">
-<li><p>Importer les données avec <code>st_read()</code> (ou <code>osmdata</code> pour OpenStreetMap). Vérifier le système de coordonnées avec <code>st_crs()</code> et reprojeter si nécessaire avec <code>st_transform()</code>.</p></li>
-<li><p>Refaire les traitements de la section 2 (iii) dans R : jointures attributaires (<code>left_join()</code>), jointures spatiales (<code>st_join()</code>), comptages (<code>group_by()</code> et <code>summarise()</code>), calculs de surface ou de distance (<code>st_area()</code>, <code>st_distance()</code>), etc. Vérifier que les résultats sont identiques à ceux obtenus avec QGIS.</p></li>
-<li><p>Construire la carte : même type de représentation, même discrétisation, mêmes couleurs que la carte QGIS. Ajouter titre, légende, source et, avec <code>ggplot2</code>, une échelle (<code>annotation_scale()</code> du package <code>ggspatial</code>).</p></li>
-<li><p>Exporter la carte avec <code>ggsave()</code> (ou <code>tmap_save()</code>) dans le dossier <code>figures</code>.</p></li>
+<li><p>Importer les données (<code>st_read()</code>), vérifier et harmoniser les projections (<code>st_crs()</code>, <code>st_transform()</code>).</p></li>
+<li><p>Refaire les traitements (<code>left_join()</code>, <code>st_join()</code>, <code>st_area()</code>, <code>st_distance()</code>, etc.) et vérifier que les résultats sont les mêmes qu’avec QGIS.</p></li>
+<li><p>Construire la carte avec titre, légende et source, et l’exporter avec <code>ggsave()</code> ou <code>tmap_save()</code>.</p></li>
 </ol>
 </section>
-<section id="comparer-les-cartes" class="level2">
-<h2 class="anchored" data-anchor-id="comparer-les-cartes">5. Comparer les cartes</h2>
+<section id="comparer" class="level2">
+<h2 class="anchored" data-anchor-id="comparer">4. Comparer</h2>
 <ol type="i">
-<li><p>Présenter côte à côte la carte d’origine, la carte QGIS et la carte R.</p></li>
-<li><p>Quelles différences observe-t-on avec la carte d’origine ? Viennent-elles des données (date, source, définition) ou des choix de représentation (discrétisation, couleurs, échelle) ? Le message de la carte d’origine est-il confirmé ?</p></li>
-<li><p>Quels choix de la carte d’origine discuter ou améliorer ? Par exemple : effectifs bruts plutôt que rapportés à la population, discrétisation qui exagère les contrastes, couleurs peu lisibles.</p></li>
-<li><p>Comparer les deux outils : quelles étapes ont été plus simples avec QGIS, lesquelles avec R ? Laquelle des deux cartes est la plus facile à mettre à jour avec des données plus récentes ?</p></li>
+<li><p>Présenter côte à côte la carte d’origine, la carte QGIS et la carte R. D’où viennent les différences : des données ou des choix de représentation ?</p></li>
+<li><p>Que discuter ou améliorer dans la carte d’origine ? Quels avantages respectifs de QGIS et de R ?</p></li>
 </ol>
 </section>
 <section id="rendu-et-évaluation" class="level2">
-<h2 class="anchored" data-anchor-id="rendu-et-évaluation">6. Rendu et évaluation</h2>
-<p>Le rendu comprend deux fichiers, déposés sur CEL :</p>
+<h2 class="anchored" data-anchor-id="rendu-et-évaluation">5. Rendu et évaluation</h2>
+<p>À déposer sur CEL :</p>
 <ul>
-<li>un <strong>rapport PDF de 5 à 10 pages</strong>, qui suit le plan des sections 1 à 5 : la vidéo et la carte d’origine (avec sa capture), les données et leurs écarts avec l’original, la carte QGIS, la carte R et la comparaison. Les cartes sont insérées à partir de leurs exports (pas de capture d’écran) ;</li>
-<li>le <strong>fichier source</strong> <code>Carte.qmd</code> (ou <code>Carte.Rmd</code>) de la partie R (section 4). Il doit se compiler sans erreur après un redémarrage de R (<code>Session &gt; Restart R</code>), avec les données du dossier <code>data</code>, et produire la carte R du rapport.</li>
+<li>un <strong>rapport PDF de 5 à 10 pages</strong> (carte d’origine, données, carte QGIS, carte R, comparaison), avec les cartes exportées (pas de capture d’écran) ;</li>
+<li>le <strong>fichier source</strong> <code>Carte.qmd</code> (ou <code>Carte.Rmd</code>), qui se compile sans erreur et produit la carte R.</li>
 </ul>
-<p>La soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Partie</th>
-<th>Durée</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Présentation du projet LSE</td>
-<td>5 min</td>
-</tr>
-<tr class="even">
-<td>Présentation du projet SIG</td>
-<td>5 min</td>
-</tr>
-<tr class="odd">
-<td>Questions sur les deux projets</td>
-<td>5 min</td>
-</tr>
-</tbody>
-</table>
-<p>Les critères d’évaluation :</p>
-<ul>
-<li>le <strong>choix de la carte</strong> : intérêt de la carte et du travail de SIG qu’elle demande ;</li>
-<li>les <strong>données</strong> : sources documentées, écarts avec la vidéo identifiés et discutés ;</li>
-<li>la <strong>fidélité</strong> des deux cartes à la carte d’origine ;</li>
-<li>la <strong>qualité cartographique</strong> : représentation adaptée à la variable, légende, échelle, source, lisibilité ;</li>
-<li>la <strong>reproductibilité</strong> : le fichier source de la partie R se compile sans erreur et sans intervention manuelle ;</li>
-<li>la <strong>soutenance</strong> : clarté, respect des 5 minutes, réponses aux questions.</li>
-</ul>
+<p><strong>Soutenance</strong> en janvier, après les partiels, commune aux projets LSE et SIG : 5 min de présentation du projet LSE, 5 min de présentation du projet SIG, 5 min de questions.</p>
+<p>Critères : intérêt de la carte choisie, documentation des données, fidélité des deux cartes à l’original, qualité cartographique, reproductibilité du code R, soutenance.</p>
 
 
 </section>
