@@ -517,6 +517,94 @@
     ]
   },
   {
+    "objectID": "CMI-LSE-Projet.html",
+    "href": "CMI-LSE-Projet.html",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "",
+    "text": "1. Choisir une question\nLe projet consiste à répondre à une question de la forme : quel est l’impact de A sur B ? Par exemple : quel est l’impact du nombre de bornes de recharge sur les achats de voitures électriques ? Pour y répondre, chaque étudiant trouve deux bases de données différentes, l’une qui mesure A et l’autre qui mesure B, les apparie pour construire une seule base, puis analyse cette base : statistiques descriptives sur A, sur B, sur la relation entre A et B, et enfin un modèle économétrique qui répond à la question.\nLe projet est un travail individuel. Il mobilise l’ensemble des TP : organisation d’un projet et Quarto (TP1), jointures (TP2), graphiques (TP3), statistiques descriptives (TP4), démarche question → données → réponse (TP5 et TP6) et régressions (TP7).\nComme pour les TP, créer un projet RStudio Projet avec les sous-dossiers code, data et figures. L’analyse est rédigée dans code/Projet.qmd et les chemins sont construits avec here().\nUne bonne question :\nLe sujet est libre. Quelques pistes, avec des sources possibles :",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#choisir-une-question",
+    "href": "CMI-LSE-Projet.html#choisir-une-question",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "",
+    "text": "définit précisément A (la cause supposée) et B (le résultat) : « le nombre de points de recharge pour 1 000 habitants » plutôt que « les bornes » ;\nprécise l’unité d’observation (pays, région, département, commune, entreprise, individu) et la période étudiée ;\ns’accompagne d’une hypothèse : le signe attendu de l’effet de A sur B et le mécanisme qui l’expliquerait ;\nest réaliste : A et B doivent être disponibles pour les mêmes unités, à la même période, dans deux bases que l’on peut relier.\n\n\n\n\n\n\n\n\nQuestion\nDiagnostic\n\n\n\n\nQuel est l’impact de l’écologie sur l’économie ?\nTrop vague : ni A ni B ne sont mesurables\n\n\nQuel est l’impact du PIB par habitant sur les émissions de CO2 par habitant, dans les pays du monde en 2022 ?\nBonne question, mais les deux variables sont dans la même base OWID : il faut prendre le PIB dans une autre source\n\n\nQuel est l’impact du nombre de points de recharge sur la part des voitures électriques dans le parc automobile, dans les départements français en 2024 ?\nBonne question\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\nB\nUnité\nSources possibles\n\n\n\n\nPoints de recharge pour véhicules électriques\nPart des voitures électriques dans le parc\nDépartement ou commune\nBase nationale des IRVE (data.gouv.fr) ; parc de véhicules (SDES)\n\n\nRevenu médian\nPart des voitures électriques, ou vote écologiste\nCommune\nFilosofi (Insee) ; SDES ou résultats électoraux (ministère de l’Intérieur)\n\n\nInstallations éoliennes ou photovoltaïques\nPrix de l’immobilier\nCommune\nRegistre des installations de production (ODRE) ; DVF (data.gouv.fr)\n\n\nTempérature\nConsommation d’électricité\nRégion × jour\nMétéo-France (data.gouv.fr) ; éCO2mix régional (ODRE)\n\n\nPIB par habitant\nÉmissions de CO2 par habitant\nPays × année\nBanque mondiale (DBnomics) ; Our World in Data\n\n\nPrix des carburants\nImmatriculations de voitures neuves par énergie\nPays × année\nEurostat ou Commission européenne (DBnomics) ; Eurostat\n\n\n\n\nLister trois questions possibles. Pour chacune, indiquer A, B, l’unité d’observation, la période et le signe attendu de l’effet.\nRetenir une question et l’écrire sous la forme : « Quel est l’impact de A sur B, dans telles unités, à telle période ? » Préciser l’hypothèse et le mécanisme attendu.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#trouver-les-données",
+    "href": "CMI-LSE-Projet.html#trouver-les-données",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "2. Trouver les données",
+    "text": "2. Trouver les données\nLes deux bases doivent venir de sources différentes (deux producteurs, ou deux jeux de données distincts d’un même producteur). Les sources de référence : data.gouv.fr, Insee, DBnomics (TP6), Eurostat, Our World in Data, ODRE pour l’énergie, SDES pour les transports et l’environnement.\n\nPour chaque base, noter : le producteur, le nom du jeu de données, le lien, la date de téléchargement, l’unité d’observation, la période couverte et la définition exacte de la variable utilisée (unité de mesure comprise).\nImporter les deux bases dans R et enregistrer une copie brute de chacune dans le dossier data. Les fichiers bruts ne sont jamais modifiés à la main : toutes les transformations sont faites dans code/Projet.qmd.\nAfficher la structure de chaque base avec glimpse(). Repérer la ou les colonnes qui identifient une observation (code du pays, code commune, année, etc.).",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#apparier-les-deux-bases",
+    "href": "CMI-LSE-Projet.html#apparier-les-deux-bases",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "3. Apparier les deux bases",
+    "text": "3. Apparier les deux bases\nL’appariement relie chaque observation de la base A à l’observation de la base B qui lui correspond, grâce à une clé commune (TP2). C’est l’étape la plus délicate du projet : un appariement mal fait produit des résultats faux sans message d’erreur. Les problèmes les plus fréquents :\n\nles clés n’ont pas le même format : code ISO à 2 ou 3 lettres, code commune Insee avec ou sans le zéro initial (01001 ou 1001), noms de pays en français dans une base et en anglais dans l’autre ;\nles unités ne sont pas les mêmes : une base par commune, l’autre par département. Il faut alors agréger la base la plus fine avec group_by() et summarise() avant la jointure ;\nles périodes ne coïncident pas : données mensuelles d’un côté, annuelles de l’autre, ou années disponibles différentes ;\nles unités changent dans le temps : fusions de communes, redécoupage des régions en 2016.\n\n\nPréparer chaque base pour qu’elle ait une ligne par unité d’observation (et par période si le projet porte sur plusieurs années) et une colonne par variable. Harmoniser le format des clés. Si une variable doit être rapportée à la population ou à la surface (points de recharge pour 1 000 habitants, par exemple), trouver la variable nécessaire et l’ajouter.\nVérifier que la clé identifie bien une seule ligne dans chaque base, avec count() puis filter(n &gt; 1).\nApparier les deux bases avec inner_join(). Combien d’observations contient la base appariée ? Avec anti_join(), identifier les observations perdues de chaque côté et expliquer pourquoi elles ont été perdues. Les pertes sont-elles aléatoires, ou concernent-elles un type d’unité particulier (petites communes, territoires d’outre-mer, pays pauvres) ?\nEnregistrer la base appariée dans le dossier data avec write_csv(), et construire le tableau de description des variables (nom, description, unité, source).",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
+    "href": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "4. Statistiques descriptives univariées",
+    "text": "4. Statistiques descriptives univariées\nChaque variable est d’abord décrite seule, avec un tableau et un graphique (TP4). Les statistiques sont calculées sur la base appariée : c’est elle qui sert à répondre à la question.\n\n4.1 Les variables de A\n\nPour chaque variable quantitative liée à A, présenter dans un tableau le nombre d’observations, le minimum, le premier quartile, la médiane, la moyenne, le troisième quartile, le maximum et l’écart-type. Pour une variable qualitative, présenter les effectifs et les pourcentages de chaque modalité.\nReprésenter la distribution de A par un graphique adapté : histogramme ou boîte à moustaches pour une variable quantitative, diagramme en barres pour une variable qualitative. Si le projet porte sur plusieurs années, représenter aussi l’évolution de A dans le temps.\nCommenter : ordre de grandeur, dispersion, asymétrie, valeurs extrêmes. Quelles unités ont les valeurs les plus faibles et les plus élevées ? Une transformation en logarithme serait-elle utile ?\n\n\n\n4.2 Les variables de B\n\nMême tableau que pour A, pour chaque variable liée à B.\nMême graphique que pour A.\nMême commentaire que pour A.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
+    "href": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "5. Statistiques descriptives bivariées",
+    "text": "5. Statistiques descriptives bivariées\n\nReprésenter la relation entre A et B par le graphique adapté au type des variables : nuage de points avec la droite de régression (geom_smooth(method = \"lm\")) si A et B sont quantitatives, boîtes à moustaches de B selon les modalités de A si A est qualitative.\nCalculer la corrélation de Pearson et celle de Spearman entre A et B, et tester la significativité avec cor.test(). Si A est qualitative, comparer la moyenne de B entre les groupes.\nRépartir les observations en groupes selon A (ntile(A, 4), par exemple) et présenter la moyenne de B dans chaque groupe, dans un tableau.\nDécrire la relation : son sens, sa forme, son intensité. Quelles observations s’écartent du nuage ? Le résultat correspond-il à l’hypothèse ?\nIdentifier au moins une troisième variable qui pourrait influencer à la fois A et B (revenu, densité de population, taille de l’unité, etc.). La représenter dans le graphique (couleur, facettes) et vérifier si la relation entre A et B change.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#modèle-économétrique",
+    "href": "CMI-LSE-Projet.html#modèle-économétrique",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "6. Modèle économétrique",
+    "text": "6. Modèle économétrique\nLa corrélation ne mesure pas l’impact de A sur B : elle peut venir d’une troisième variable ou d’une causalité inverse (TP6). Le modèle économétrique cherche à isoler l’effet de A en contrôlant les autres déterminants de B :\n\\[B_i = \\beta_0 + \\beta_1 A_i + \\beta_2 X_{1i} + \\dots + \\beta_{k+1} X_{ki} + u_i\\]\noù les \\(X\\) sont les variables de contrôle. Les régressions sont estimées avec feols() et présentées avec etable() (TP7).\n\nEstimer la régression simple de B sur A. Interpréter \\(\\hat{\\beta}_1\\) dans les unités des variables.\nAjouter les variables de contrôle repérées en 5 (v), en justifiant chacune par son lien avec A et avec B. Présenter les modèles successifs dans un même tableau avec etable(), en donnant des noms lisibles aux variables (dict). Comment évolue \\(\\hat{\\beta}_1\\) ? Expliquer cette évolution par le biais de variable omise.\nChoisir la forme fonctionnelle : variables en niveau ou en logarithme, terme quadratique, indicatrices pour une variable qualitative. Justifier le choix par les graphiques des sections 4 et 5, et interpréter \\(\\hat{\\beta}_1\\) en conséquence (en %, en points de pourcentage, en élasticité).\nVérifier la robustesse du résultat : sans les observations atypiques, sur un sous-échantillon, ou avec une autre mesure de A ou de B.\nRépondre à la question en une phrase, appuyée sur le coefficient estimé et sa significativité. Discuter les limites : quelles variables omises pourraient encore biaiser l’estimation, et dans quel sens ? Une causalité inverse est-elle possible ? L’effet mesuré est-il causal ?\n\nPour aller plus loin, si la base appariée couvre plusieurs années pour chaque unité (un panel), des effets fixes contrôlent toutes les caractéristiques des unités qui ne changent pas dans le temps, et tous les chocs communs à une année : feols(B ~ A + X1 | unite + annee, data = base). Le coefficient de A est alors estimé à partir des seules évolutions de A et de B au sein de chaque unité.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
+    "objectID": "CMI-LSE-Projet.html#rendu-et-évaluation",
+    "href": "CMI-LSE-Projet.html#rendu-et-évaluation",
+    "title": "Projet : quel est l’impact de A sur B ?",
+    "section": "7. Rendu et évaluation",
+    "text": "7. Rendu et évaluation\nLe rendu comprend deux fichiers, déposés sur CEL :\n\nun rapport PDF de 5 à 10 pages, qui suit le plan des sections 1 à 6 : la question et l’hypothèse, les données et l’appariement, les statistiques descriptives univariées et bivariées, le modèle et la réponse, avec ses limites. Les tableaux et graphiques sont intégrés au rapport et commentés ; le code n’y apparaît pas ;\nle fichier source Projet.qmd (ou Projet.Rmd), qui contient tout le code R du projet : import, appariement, statistiques descriptives et régressions. Il doit se compiler sans erreur après un redémarrage de R (Session &gt; Restart R), avec les données du dossier data, et produire tous les tableaux et graphiques du rapport.\n\nLe rapport peut être obtenu en compilant directement le fichier source en PDF (format: pdf, avec echo: false pour masquer le code).\nLa soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :\n\n\n\nPartie\nDurée\n\n\n\n\nPrésentation du projet LSE\n5 min\n\n\nPrésentation du projet SIG\n5 min\n\n\nQuestions sur les deux projets\n5 min\n\n\n\nLes critères d’évaluation :\n\nla question : précise, réaliste, accompagnée d’une hypothèse ;\nles données : sources documentées, appariement correct, pertes d’observations expliquées ;\nles statistiques descriptives : tableaux et graphiques adaptés au type des variables, lisibles (titres, axes avec unités, sources) et commentés ;\nle modèle : choix des contrôles et de la forme fonctionnelle justifiés, coefficients interprétés économiquement, limites discutées ;\nla reproductibilité : le fichier source se compile sans erreur et sans intervention manuelle ;\nla soutenance : clarté, respect des 5 minutes, réponses aux questions.",
+    "crumbs": [
+      "Logiciel Statistique et Econométrique",
+      "Projet : quel est l'impact de A sur B ?"
+    ]
+  },
+  {
     "objectID": "CMI-SIG-intro.html",
     "href": "CMI-SIG-intro.html",
     "title": "Introduction",
@@ -566,6 +654,17 @@
     "title": "TP1 : Introduction à QGIS",
     "section": "3. Symbologie 2 : réseau ferré en Occitanie",
     "text": "3. Symbologie 2 : réseau ferré en Occitanie\nDans cette partie, on réalise une carte du réseau ferré en Occitanie. Dans un nouveau projet, ouvrez les couches suivantes :\n\ndans le dossier Data/ADMIN-EXPRESS : REGION.shp (régions de France métropolitaine) ;\ndans le dossier Data/Partie II et III : liste_cheflieu.geojson (chefs-lieux), liste-des-gares.geojson (gares), RéseauFérré.gpkg (réseau ferré) et occitanie_communes.gpkg (communes d’Occitanie). Si le nom de RéseauFérré.gpkg s’affiche mal, utilisez Reseau_ferre_occitanie.gpkg, limité à l’Occitanie.\n\n\n3.1 Régions et gares : symbole unique\nReprésentez les régions (couche REGION) en gris clair, avec des bordures blanches, et les gares par un petit point noir.\n\n\n3.2 Chefs-lieux : rendu catégorisé\nClassez les chefs-lieux selon leur statut administratif. Sur la couche liste_cheflieu, définissez une symbologie de type Catégorisé basée sur le champ type :\n\nsymbole carré, bleu, de 4 mm pour Préfecture de région ;\nsymbole carré, marron, de 2 mm pour Préfecture ;\nles autres catégories (Capitale, Sous-préfecture) ne sont pas représentées : décochez-les.\n\nRenommez la couche Chefs-lieux. Un effet d’ombrage sur les symboles améliore le rendu, mais ralentit l’affichage.\n\n\n3.3 Réseau ferré : rendu catégorisé\nClassez les lignes de la couche du réseau ferré selon les catégories de la colonne type_voie, et renommez la couche Réseau ferré.\n\n\n3.4 Densité de population : rendu gradué\nSur la couche occitanie_communes, colorez les communes selon leur densité de population :\n\nDéfinissez une symbologie de type Gradué basée sur l’expression POPULATION / ($area / 1000000), saisie avec le bouton ε à droite du champ Valeur. $area donne la surface de la commune en m², convertie ici en km².\nCréez 4 classes par la méthode des ruptures naturelles de Jenks, avec la palette OrRd (de l’orange au rouge).\nModifiez ensuite les bornes à la main : moins de 20, de 20 à 50, de 50 à 100, et plus de 100 habitants par km².\nRenommez la couche Densité (hab./km²).\n\n\n\n3.5 Étiquettes basées sur des règles\nSur la couche Chefs-lieux, affichez le nom des communes (champ nom_commune) avec des étiquettes de type Basées sur des règles, selon deux règles :\n\nsi \"type\" = 'Préfecture de région' : police Bahnschrift (ou une autre police sans empattement), en lettres capitales, avec un arrière-plan blanc ;\nsi \"type\" = 'Préfecture' : même police, en lettres capitales, avec un tampon blanc.\n\nPlacez les étiquettes avec l’option de position Autour du point, à une distance de 1 à 2 mm. Enregistrez le projet sous le nom TP1-3.qgz.\n\n\n3.6 Mise en page\nCréez une mise en page sur une page A4 portrait avec :\n\nen haut de la page, le titre Réseau ferré en Occitanie ;\nà droite, une carte centrée sur l’Occitanie à l’échelle 1/2 000 000 ;\nà gauche, une légende avec les couches définies précédemment ;\nsous la carte, une barre d’échelle avec 2 divisions de 50 km et une flèche du nord ;\nsous la carte, la mention des sources : organisme ou site, et date de téléchargement.\n\nEnregistrez le projet. Ajoutez enfin à gauche, sous la légende, une carte miniature de la France montrant l’emprise de l’Occitanie, en procédant dans cet ordre :\n\nDans les propriétés de la carte principale (Carte 1), cochez Verrouiller les couches.\nDans la fenêtre principale de QGIS, masquez toutes les couches sauf REGION.\nDans la mise en page, ajoutez un nouvel objet carte (Carte 2) montrant la France métropolitaine.\nDans les propriétés de Carte 2, rubrique Aperçus, ajoutez un aperçu dont le Cadre de carte est Carte 1.\n\nExportez la carte au format PNG, puis au format PDF.",
+    "crumbs": [
+      "SIG",
+      "TP1 : Introduction à QGIS"
+    ]
+  },
+  {
+    "objectID": "CMI-SIG-TP1.html#projet-en-groupe-carte-choroplèthe",
+    "href": "CMI-SIG-TP1.html#projet-en-groupe-carte-choroplèthe",
+    "title": "TP1 : Introduction à QGIS",
+    "section": "4. Projet en groupe : carte choroplèthe",
+    "text": "4. Projet en groupe : carte choroplèthe\nPour finir, par groupes de deux ou trois, réalisez une carte choroplèthe d’un indicateur de votre choix, avec les données de l’Insee et les fonds de carte ADMIN-EXPRESS de la partie 1.\nUne carte choroplèthe colore chaque territoire selon la valeur d’un indicateur. Elle convient aux indicateurs relatifs : taux, parts, densités, moyennes ou médianes. Pour une quantité absolue (nombre d’habitants, de naissances, d’emplois), on utilise plutôt des symboles proportionnels (partie 2.4) : sur une carte choroplèthe, les grands territoires paraîtraient plus importants simplement parce qu’ils sont plus grands.\n\n4.1 Choisir un indicateur et une question\nLe site Statistiques locales de l’Insee cartographie près de 300 indicateurs, classés par thème (démographie, revenus, emploi, entreprises, environnement, etc.), pour différents découpages du territoire. Par exemple, cette carte représente l’évolution annuelle moyenne de la population due au solde naturel (naissances moins décès) entre 2017 et 2023, par département.\n\nFormez un groupe de deux ou trois. Parcourez les thèmes de la rubrique Choisir des indicateurs et choisissez un indicateur relatif. Le bouton i, à côté de l’indicateur dans la rubrique Mes indicateurs, en donne la définition et la source.\nFormulez la question à laquelle la carte doit répondre, et la réponse que vous attendez. Par exemple : « Dans quels départements la population diminue-t-elle parce que les décès dépassent les naissances ? »\nChoisissez le niveau géographique dans le menu Niveau de la rubrique Changer le découpage géographique, parmi ceux qui ont une couche dans le dossier Data/ADMIN-EXPRESS :\n\n\n\n\n\n\n\n\n\nNiveau sur le site\nCouche ADMIN-EXPRESS\nChamp de jointure\n\n\n\n\nRégion\nREGION.shp\nINSEE_REG\n\n\nDépartement\nDEPARTEMENT.shp\nINSEE_DEP\n\n\nIntercommunalité-Métropole\nEPCI.shp\nCODE_SIREN\n\n\nCommune\ncommunes_ara.gpkg (Auvergne-Rhône-Alpes)\nINSEE_COM\n\n\n\nCes couches couvrent la France métropolitaine, et seulement l’Auvergne-Rhône-Alpes pour les communes. Pour cartographier toutes les communes de France, téléchargez la dernière version d’ADMIN EXPRESS sur le site de l’IGN.\n\n\n4.2 Télécharger et joindre les données\n\nSur le site, affichez l’onglet Tableau, puis exportez les données au format CSV (Actions &gt; Exporter). N’ouvrez pas ce fichier avec un tableur, qui supprime le 0 initial des codes (01 devient 1) : regardez-le avec un éditeur de texte.\nDans QGIS, chargez la couche ADMIN-EXPRESS du niveau choisi, puis le fichier CSV avec Couche &gt; Ajouter une couche &gt; Ajouter une couche de texte délimité :\n\nséparateur de colonnes et séparateur décimal : ceux du fichier (en général le point-virgule et la virgule) ;\nnombre de lignes à ignorer : les éventuelles lignes de titre placées avant les noms de colonnes ;\ngéométrie : Pas de géométrie (table d’attributs uniquement) ;\ndans l’aperçu, vérifiez que la colonne des codes est de type texte et celle de l’indicateur de type décimal.\n\nJoignez le fichier CSV à la couche ADMIN-EXPRESS (onglet Jointures) : le champ de jointure est la colonne des codes du CSV, le champ cible celui du tableau ci-dessus.\nCombien de territoires n’ont pas de valeur ? Sélectionnez-les avec une expression (\"nom_du_champ\" IS NULL). S’il y en a beaucoup, la jointure a échoué : vérifiez le type des codes. S’il y en a quelques-uns, c’est en général que le découpage a changé : les couches ADMIN-EXPRESS datent de 2022, alors que le site utilise la géographie au 1er janvier 2026, et quelques communes ont fusionné depuis.\n\n\n\n4.3 Construire la carte\n\nDéfinissez une symbologie de type Gradué sur le champ de l’indicateur, avec 4 à 6 classes. Comparez plusieurs méthodes de classification (quantiles, ruptures naturelles de Jenks, intervalles égaux) en regardant l’onglet Histogramme : la carte change-t-elle ? Retenez une méthode, puis arrondissez les bornes à la main.\nChoisissez la palette selon l’indicateur : une palette séquentielle (une couleur, du clair au foncé) si l’indicateur ne change pas de signe, une palette divergente (deux couleurs, avec une borne à 0) s’il prend des valeurs positives et négatives, comme le solde naturel.\nLes territoires sans valeur ne sont pas dessinés. Dupliquez la couche, appliquez à la copie un symbole unique gris, et placez-la en dessous : ces territoires apparaissent en gris.\nAjoutez si besoin des repères : limites des régions sur une carte par département, chefs-lieux de la partie 3.\n\n\n\n4.4 Mise en page et commentaire\n\nCréez une mise en page A4 avec : un titre qui donne la réponse à la question (« Les décès dépassent les naissances dans le centre de la France » plutôt que « Solde naturel »), la légende avec l’unité et la période, une barre d’échelle, une flèche du nord et les sources (Insee, Statistiques locales, nom de l’indicateur ; IGN, ADMIN EXPRESS).\nSous la carte, rédigez un commentaire de trois à cinq lignes : la réponse à la question, en citant des territoires et des valeurs ; la comparaison avec la réponse attendue ; une limite de la carte (choix des classes, taille des territoires, données manquantes).\nExportez la mise en page au format PDF, avec le nom des membres du groupe.",
     "crumbs": [
       "SIG",
       "TP1 : Introduction à QGIS"
@@ -734,94 +833,6 @@
     "crumbs": [
       "SIG",
       "TP3 : SIG avec R"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html",
-    "href": "CMI-LSE-Projet.html",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "",
-    "text": "1. Choisir une question\nLe projet consiste à répondre à une question de la forme : quel est l’impact de A sur B ? Par exemple : quel est l’impact du nombre de bornes de recharge sur les achats de voitures électriques ? Pour y répondre, chaque étudiant trouve deux bases de données différentes, l’une qui mesure A et l’autre qui mesure B, les apparie pour construire une seule base, puis analyse cette base : statistiques descriptives sur A, sur B, sur la relation entre A et B, et enfin un modèle économétrique qui répond à la question.\nLe projet est un travail individuel. Il mobilise l’ensemble des TP : organisation d’un projet et Quarto (TP1), jointures (TP2), graphiques (TP3), statistiques descriptives (TP4), démarche question → données → réponse (TP5 et TP6) et régressions (TP7).\nComme pour les TP, créer un projet RStudio Projet avec les sous-dossiers code, data et figures. L’analyse est rédigée dans code/Projet.qmd et les chemins sont construits avec here().\nUne bonne question :\nLe sujet est libre. Quelques pistes, avec des sources possibles :",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#choisir-une-question",
-    "href": "CMI-LSE-Projet.html#choisir-une-question",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "",
-    "text": "définit précisément A (la cause supposée) et B (le résultat) : « le nombre de points de recharge pour 1 000 habitants » plutôt que « les bornes » ;\nprécise l’unité d’observation (pays, région, département, commune, entreprise, individu) et la période étudiée ;\ns’accompagne d’une hypothèse : le signe attendu de l’effet de A sur B et le mécanisme qui l’expliquerait ;\nest réaliste : A et B doivent être disponibles pour les mêmes unités, à la même période, dans deux bases que l’on peut relier.\n\n\n\n\n\n\n\n\nQuestion\nDiagnostic\n\n\n\n\nQuel est l’impact de l’écologie sur l’économie ?\nTrop vague : ni A ni B ne sont mesurables\n\n\nQuel est l’impact du PIB par habitant sur les émissions de CO2 par habitant, dans les pays du monde en 2022 ?\nBonne question, mais les deux variables sont dans la même base OWID : il faut prendre le PIB dans une autre source\n\n\nQuel est l’impact du nombre de points de recharge sur la part des voitures électriques dans le parc automobile, dans les départements français en 2024 ?\nBonne question\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\nB\nUnité\nSources possibles\n\n\n\n\nPoints de recharge pour véhicules électriques\nPart des voitures électriques dans le parc\nDépartement ou commune\nBase nationale des IRVE (data.gouv.fr) ; parc de véhicules (SDES)\n\n\nRevenu médian\nPart des voitures électriques, ou vote écologiste\nCommune\nFilosofi (Insee) ; SDES ou résultats électoraux (ministère de l’Intérieur)\n\n\nInstallations éoliennes ou photovoltaïques\nPrix de l’immobilier\nCommune\nRegistre des installations de production (ODRE) ; DVF (data.gouv.fr)\n\n\nTempérature\nConsommation d’électricité\nRégion × jour\nMétéo-France (data.gouv.fr) ; éCO2mix régional (ODRE)\n\n\nPIB par habitant\nÉmissions de CO2 par habitant\nPays × année\nBanque mondiale (DBnomics) ; Our World in Data\n\n\nPrix des carburants\nImmatriculations de voitures neuves par énergie\nPays × année\nEurostat ou Commission européenne (DBnomics) ; Eurostat\n\n\n\n\nLister trois questions possibles. Pour chacune, indiquer A, B, l’unité d’observation, la période et le signe attendu de l’effet.\nRetenir une question et l’écrire sous la forme : « Quel est l’impact de A sur B, dans telles unités, à telle période ? » Préciser l’hypothèse et le mécanisme attendu.",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#trouver-les-données",
-    "href": "CMI-LSE-Projet.html#trouver-les-données",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "2. Trouver les données",
-    "text": "2. Trouver les données\nLes deux bases doivent venir de sources différentes (deux producteurs, ou deux jeux de données distincts d’un même producteur). Les sources de référence : data.gouv.fr, Insee, DBnomics (TP6), Eurostat, Our World in Data, ODRE pour l’énergie, SDES pour les transports et l’environnement.\n\nPour chaque base, noter : le producteur, le nom du jeu de données, le lien, la date de téléchargement, l’unité d’observation, la période couverte et la définition exacte de la variable utilisée (unité de mesure comprise).\nImporter les deux bases dans R et enregistrer une copie brute de chacune dans le dossier data. Les fichiers bruts ne sont jamais modifiés à la main : toutes les transformations sont faites dans code/Projet.qmd.\nAfficher la structure de chaque base avec glimpse(). Repérer la ou les colonnes qui identifient une observation (code du pays, code commune, année, etc.).",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#apparier-les-deux-bases",
-    "href": "CMI-LSE-Projet.html#apparier-les-deux-bases",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "3. Apparier les deux bases",
-    "text": "3. Apparier les deux bases\nL’appariement relie chaque observation de la base A à l’observation de la base B qui lui correspond, grâce à une clé commune (TP2). C’est l’étape la plus délicate du projet : un appariement mal fait produit des résultats faux sans message d’erreur. Les problèmes les plus fréquents :\n\nles clés n’ont pas le même format : code ISO à 2 ou 3 lettres, code commune Insee avec ou sans le zéro initial (01001 ou 1001), noms de pays en français dans une base et en anglais dans l’autre ;\nles unités ne sont pas les mêmes : une base par commune, l’autre par département. Il faut alors agréger la base la plus fine avec group_by() et summarise() avant la jointure ;\nles périodes ne coïncident pas : données mensuelles d’un côté, annuelles de l’autre, ou années disponibles différentes ;\nles unités changent dans le temps : fusions de communes, redécoupage des régions en 2016.\n\n\nPréparer chaque base pour qu’elle ait une ligne par unité d’observation (et par période si le projet porte sur plusieurs années) et une colonne par variable. Harmoniser le format des clés. Si une variable doit être rapportée à la population ou à la surface (points de recharge pour 1 000 habitants, par exemple), trouver la variable nécessaire et l’ajouter.\nVérifier que la clé identifie bien une seule ligne dans chaque base, avec count() puis filter(n &gt; 1).\nApparier les deux bases avec inner_join(). Combien d’observations contient la base appariée ? Avec anti_join(), identifier les observations perdues de chaque côté et expliquer pourquoi elles ont été perdues. Les pertes sont-elles aléatoires, ou concernent-elles un type d’unité particulier (petites communes, territoires d’outre-mer, pays pauvres) ?\nEnregistrer la base appariée dans le dossier data avec write_csv(), et construire le tableau de description des variables (nom, description, unité, source).",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
-    "href": "CMI-LSE-Projet.html#statistiques-descriptives-univariées",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "4. Statistiques descriptives univariées",
-    "text": "4. Statistiques descriptives univariées\nChaque variable est d’abord décrite seule, avec un tableau et un graphique (TP4). Les statistiques sont calculées sur la base appariée : c’est elle qui sert à répondre à la question.\n\n4.1 Les variables de A\n\nPour chaque variable quantitative liée à A, présenter dans un tableau le nombre d’observations, le minimum, le premier quartile, la médiane, la moyenne, le troisième quartile, le maximum et l’écart-type. Pour une variable qualitative, présenter les effectifs et les pourcentages de chaque modalité.\nReprésenter la distribution de A par un graphique adapté : histogramme ou boîte à moustaches pour une variable quantitative, diagramme en barres pour une variable qualitative. Si le projet porte sur plusieurs années, représenter aussi l’évolution de A dans le temps.\nCommenter : ordre de grandeur, dispersion, asymétrie, valeurs extrêmes. Quelles unités ont les valeurs les plus faibles et les plus élevées ? Une transformation en logarithme serait-elle utile ?\n\n\n\n4.2 Les variables de B\n\nMême tableau que pour A, pour chaque variable liée à B.\nMême graphique que pour A.\nMême commentaire que pour A.",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
-    "href": "CMI-LSE-Projet.html#statistiques-descriptives-bivariées",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "5. Statistiques descriptives bivariées",
-    "text": "5. Statistiques descriptives bivariées\n\nReprésenter la relation entre A et B par le graphique adapté au type des variables : nuage de points avec la droite de régression (geom_smooth(method = \"lm\")) si A et B sont quantitatives, boîtes à moustaches de B selon les modalités de A si A est qualitative.\nCalculer la corrélation de Pearson et celle de Spearman entre A et B, et tester la significativité avec cor.test(). Si A est qualitative, comparer la moyenne de B entre les groupes.\nRépartir les observations en groupes selon A (ntile(A, 4), par exemple) et présenter la moyenne de B dans chaque groupe, dans un tableau.\nDécrire la relation : son sens, sa forme, son intensité. Quelles observations s’écartent du nuage ? Le résultat correspond-il à l’hypothèse ?\nIdentifier au moins une troisième variable qui pourrait influencer à la fois A et B (revenu, densité de population, taille de l’unité, etc.). La représenter dans le graphique (couleur, facettes) et vérifier si la relation entre A et B change.",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#modèle-économétrique",
-    "href": "CMI-LSE-Projet.html#modèle-économétrique",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "6. Modèle économétrique",
-    "text": "6. Modèle économétrique\nLa corrélation ne mesure pas l’impact de A sur B : elle peut venir d’une troisième variable ou d’une causalité inverse (TP6). Le modèle économétrique cherche à isoler l’effet de A en contrôlant les autres déterminants de B :\n\\[B_i = \\beta_0 + \\beta_1 A_i + \\beta_2 X_{1i} + \\dots + \\beta_{k+1} X_{ki} + u_i\\]\noù les \\(X\\) sont les variables de contrôle. Les régressions sont estimées avec feols() et présentées avec etable() (TP7).\n\nEstimer la régression simple de B sur A. Interpréter \\(\\hat{\\beta}_1\\) dans les unités des variables.\nAjouter les variables de contrôle repérées en 5 (v), en justifiant chacune par son lien avec A et avec B. Présenter les modèles successifs dans un même tableau avec etable(), en donnant des noms lisibles aux variables (dict). Comment évolue \\(\\hat{\\beta}_1\\) ? Expliquer cette évolution par le biais de variable omise.\nChoisir la forme fonctionnelle : variables en niveau ou en logarithme, terme quadratique, indicatrices pour une variable qualitative. Justifier le choix par les graphiques des sections 4 et 5, et interpréter \\(\\hat{\\beta}_1\\) en conséquence (en %, en points de pourcentage, en élasticité).\nVérifier la robustesse du résultat : sans les observations atypiques, sur un sous-échantillon, ou avec une autre mesure de A ou de B.\nRépondre à la question en une phrase, appuyée sur le coefficient estimé et sa significativité. Discuter les limites : quelles variables omises pourraient encore biaiser l’estimation, et dans quel sens ? Une causalité inverse est-elle possible ? L’effet mesuré est-il causal ?\n\nPour aller plus loin, si la base appariée couvre plusieurs années pour chaque unité (un panel), des effets fixes contrôlent toutes les caractéristiques des unités qui ne changent pas dans le temps, et tous les chocs communs à une année : feols(B ~ A + X1 | unite + annee, data = base). Le coefficient de A est alors estimé à partir des seules évolutions de A et de B au sein de chaque unité.",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
-    ]
-  },
-  {
-    "objectID": "CMI-LSE-Projet.html#rendu-et-évaluation",
-    "href": "CMI-LSE-Projet.html#rendu-et-évaluation",
-    "title": "Projet : quel est l’impact de A sur B ?",
-    "section": "7. Rendu et évaluation",
-    "text": "7. Rendu et évaluation\nLe rendu comprend deux fichiers, déposés sur CEL :\n\nun rapport PDF de 5 à 10 pages, qui suit le plan des sections 1 à 6 : la question et l’hypothèse, les données et l’appariement, les statistiques descriptives univariées et bivariées, le modèle et la réponse, avec ses limites. Les tableaux et graphiques sont intégrés au rapport et commentés ; le code n’y apparaît pas ;\nle fichier source Projet.qmd (ou Projet.Rmd), qui contient tout le code R du projet : import, appariement, statistiques descriptives et régressions. Il doit se compiler sans erreur après un redémarrage de R (Session &gt; Restart R), avec les données du dossier data, et produire tous les tableaux et graphiques du rapport.\n\nLe rapport peut être obtenu en compilant directement le fichier source en PDF (format: pdf, avec echo: false pour masquer le code).\nLa soutenance a lieu en janvier, après la période des partiels. Elle est commune aux projets LSE et SIG et dure 15 minutes :\n\n\n\nPartie\nDurée\n\n\n\n\nPrésentation du projet LSE\n5 min\n\n\nPrésentation du projet SIG\n5 min\n\n\nQuestions sur les deux projets\n5 min\n\n\n\nLes critères d’évaluation :\n\nla question : précise, réaliste, accompagnée d’une hypothèse ;\nles données : sources documentées, appariement correct, pertes d’observations expliquées ;\nles statistiques descriptives : tableaux et graphiques adaptés au type des variables, lisibles (titres, axes avec unités, sources) et commentés ;\nle modèle : choix des contrôles et de la forme fonctionnelle justifiés, coefficients interprétés économiquement, limites discutées ;\nla reproductibilité : le fichier source se compile sans erreur et sans intervention manuelle ;\nla soutenance : clarté, respect des 5 minutes, réponses aux questions.",
-    "crumbs": [
-      "Logiciel Statistique et Econométrique",
-      "Projet : quel est l'impact de A sur B ?"
     ]
   },
   {

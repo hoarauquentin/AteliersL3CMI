@@ -349,6 +349,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">TP7 : Modèles de régression linéaire</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CMI-LSE-Projet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projet : quel est l’impact de A sur B ?</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -382,6 +388,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./CMI-SIG-TP3.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">TP3 : SIG avec R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./CMI-SIG-Projet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Projet : refaire une carte de <em>Plan Carte</em></span></a>
   </div>
 </li>
       </ul>
@@ -425,6 +437,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#densité-de-population-rendu-gradué" id="toc-densité-de-population-rendu-gradué" class="nav-link" data-scroll-target="#densité-de-population-rendu-gradué">3.4 Densité de population : rendu gradué</a></li>
   <li><a href="#étiquettes-basées-sur-des-règles" id="toc-étiquettes-basées-sur-des-règles" class="nav-link" data-scroll-target="#étiquettes-basées-sur-des-règles">3.5 Étiquettes basées sur des règles</a></li>
   <li><a href="#mise-en-page-1" id="toc-mise-en-page-1" class="nav-link" data-scroll-target="#mise-en-page-1">3.6 Mise en page</a></li>
+  </ul></li>
+  <li><a href="#projet-en-groupe-carte-choroplèthe" id="toc-projet-en-groupe-carte-choroplèthe" class="nav-link" data-scroll-target="#projet-en-groupe-carte-choroplèthe">4. Projet en groupe : carte choroplèthe</a>
+  <ul class="collapse">
+  <li><a href="#choisir-un-indicateur-et-une-question" id="toc-choisir-un-indicateur-et-une-question" class="nav-link" data-scroll-target="#choisir-un-indicateur-et-une-question">4.1 Choisir un indicateur et une question</a></li>
+  <li><a href="#télécharger-et-joindre-les-données" id="toc-télécharger-et-joindre-les-données" class="nav-link" data-scroll-target="#télécharger-et-joindre-les-données">4.2 Télécharger et joindre les données</a></li>
+  <li><a href="#construire-la-carte" id="toc-construire-la-carte" class="nav-link" data-scroll-target="#construire-la-carte">4.3 Construire la carte</a></li>
+  <li><a href="#mise-en-page-et-commentaire" id="toc-mise-en-page-et-commentaire" class="nav-link" data-scroll-target="#mise-en-page-et-commentaire">4.4 Mise en page et commentaire</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -647,6 +666,89 @@ ul.task-list li input[type="checkbox"] {
 <li>Dans les propriétés de <em>Carte 2</em>, rubrique <strong>Aperçus</strong>, ajoutez un aperçu dont le <strong>Cadre de carte</strong> est <em>Carte 1</em>.</li>
 </ol>
 <p>Exportez la carte au format PNG, puis au format PDF.</p>
+</section>
+</section>
+<section id="projet-en-groupe-carte-choroplèthe" class="level2">
+<h2 class="anchored" data-anchor-id="projet-en-groupe-carte-choroplèthe">4. Projet en groupe : carte choroplèthe</h2>
+<p>Pour finir, par groupes de deux ou trois, réalisez une carte choroplèthe d’un indicateur de votre choix, avec les données de l’Insee et les fonds de carte ADMIN-EXPRESS de la partie 1.</p>
+<p>Une carte choroplèthe colore chaque territoire selon la valeur d’un indicateur. Elle convient aux indicateurs <strong>relatifs</strong> : taux, parts, densités, moyennes ou médianes. Pour une quantité <strong>absolue</strong> (nombre d’habitants, de naissances, d’emplois), on utilise plutôt des symboles proportionnels (partie 2.4) : sur une carte choroplèthe, les grands territoires paraîtraient plus importants simplement parce qu’ils sont plus grands.</p>
+<section id="choisir-un-indicateur-et-une-question" class="level3">
+<h3 class="anchored" data-anchor-id="choisir-un-indicateur-et-une-question">4.1 Choisir un indicateur et une question</h3>
+<p>Le site <a href="https://statistiques-locales.insee.fr">Statistiques locales</a> de l’Insee cartographie près de 300 indicateurs, classés par thème (démographie, revenus, emploi, entreprises, environnement, etc.), pour différents découpages du territoire. Par exemple, <a href="https://statistiques-locales.insee.fr/#c=indicator&amp;i=ds_rp_histo_evol.tx_var_solde_nat&amp;s=2017-2023&amp;t=A01&amp;view=map2">cette carte</a> représente l’évolution annuelle moyenne de la population due au solde naturel (naissances moins décès) entre 2017 et 2023, par département.</p>
+<ol type="1">
+<li>Formez un groupe de deux ou trois. Parcourez les thèmes de la rubrique <strong>Choisir des indicateurs</strong> et choisissez un indicateur relatif. Le bouton <em>i</em>, à côté de l’indicateur dans la rubrique <strong>Mes indicateurs</strong>, en donne la définition et la source.</li>
+<li>Formulez la question à laquelle la carte doit répondre, et la réponse que vous attendez. Par exemple : « Dans quels départements la population diminue-t-elle parce que les décès dépassent les naissances ? »</li>
+<li>Choisissez le niveau géographique dans le menu <strong>Niveau</strong> de la rubrique <strong>Changer le découpage géographique</strong>, parmi ceux qui ont une couche dans le dossier <code>Data/ADMIN-EXPRESS</code> :</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 46%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Niveau sur le site</th>
+<th>Couche ADMIN-EXPRESS</th>
+<th>Champ de jointure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Région</td>
+<td><code>REGION.shp</code></td>
+<td><code>INSEE_REG</code></td>
+</tr>
+<tr class="even">
+<td>Département</td>
+<td><code>DEPARTEMENT.shp</code></td>
+<td><code>INSEE_DEP</code></td>
+</tr>
+<tr class="odd">
+<td>Intercommunalité-Métropole</td>
+<td><code>EPCI.shp</code></td>
+<td><code>CODE_SIREN</code></td>
+</tr>
+<tr class="even">
+<td>Commune</td>
+<td><code>communes_ara.gpkg</code> (Auvergne-Rhône-Alpes)</td>
+<td><code>INSEE_COM</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ces couches couvrent la France métropolitaine, et seulement l’Auvergne-Rhône-Alpes pour les communes. Pour cartographier toutes les communes de France, téléchargez la dernière version d’ADMIN EXPRESS sur le <a href="https://geoservices.ign.fr/adminexpress">site de l’IGN</a>.</p>
+</section>
+<section id="télécharger-et-joindre-les-données" class="level3">
+<h3 class="anchored" data-anchor-id="télécharger-et-joindre-les-données">4.2 Télécharger et joindre les données</h3>
+<ol type="1">
+<li>Sur le site, affichez l’onglet <strong>Tableau</strong>, puis exportez les données au format CSV (<strong>Actions &gt; Exporter</strong>). N’ouvrez pas ce fichier avec un tableur, qui supprime le 0 initial des codes (<code>01</code> devient <code>1</code>) : regardez-le avec un éditeur de texte.</li>
+<li>Dans QGIS, chargez la couche ADMIN-EXPRESS du niveau choisi, puis le fichier CSV avec <strong>Couche &gt; Ajouter une couche &gt; Ajouter une couche de texte délimité</strong> :
+<ul>
+<li>séparateur de colonnes et séparateur décimal : ceux du fichier (en général le point-virgule et la virgule) ;</li>
+<li>nombre de lignes à ignorer : les éventuelles lignes de titre placées avant les noms de colonnes ;</li>
+<li>géométrie : <strong>Pas de géométrie (table d’attributs uniquement)</strong> ;</li>
+<li>dans l’aperçu, vérifiez que la colonne des codes est de type texte et celle de l’indicateur de type décimal.</li>
+</ul></li>
+<li>Joignez le fichier CSV à la couche ADMIN-EXPRESS (onglet <strong>Jointures</strong>) : le champ de jointure est la colonne des codes du CSV, le champ cible celui du tableau ci-dessus.</li>
+<li>Combien de territoires n’ont pas de valeur ? Sélectionnez-les avec une expression (<code>"nom_du_champ" IS NULL</code>). S’il y en a beaucoup, la jointure a échoué : vérifiez le type des codes. S’il y en a quelques-uns, c’est en général que le découpage a changé : les couches ADMIN-EXPRESS datent de 2022, alors que le site utilise la géographie au 1<sup>er</sup> janvier 2026, et quelques communes ont fusionné depuis.</li>
+</ol>
+</section>
+<section id="construire-la-carte" class="level3">
+<h3 class="anchored" data-anchor-id="construire-la-carte">4.3 Construire la carte</h3>
+<ol type="1">
+<li>Définissez une symbologie de type <strong>Gradué</strong> sur le champ de l’indicateur, avec 4 à 6 classes. Comparez plusieurs méthodes de classification (quantiles, ruptures naturelles de Jenks, intervalles égaux) en regardant l’onglet <strong>Histogramme</strong> : la carte change-t-elle ? Retenez une méthode, puis arrondissez les bornes à la main.</li>
+<li>Choisissez la palette selon l’indicateur : une palette <strong>séquentielle</strong> (une couleur, du clair au foncé) si l’indicateur ne change pas de signe, une palette <strong>divergente</strong> (deux couleurs, avec une borne à 0) s’il prend des valeurs positives et négatives, comme le solde naturel.</li>
+<li>Les territoires sans valeur ne sont pas dessinés. Dupliquez la couche, appliquez à la copie un symbole unique gris, et placez-la en dessous : ces territoires apparaissent en gris.</li>
+<li>Ajoutez si besoin des repères : limites des régions sur une carte par département, chefs-lieux de la partie 3.</li>
+</ol>
+</section>
+<section id="mise-en-page-et-commentaire" class="level3">
+<h3 class="anchored" data-anchor-id="mise-en-page-et-commentaire">4.4 Mise en page et commentaire</h3>
+<ol type="1">
+<li>Créez une mise en page A4 avec : un titre qui donne la réponse à la question (« Les décès dépassent les naissances dans le centre de la France » plutôt que « Solde naturel »), la légende avec l’unité et la période, une barre d’échelle, une flèche du nord et les sources (Insee, Statistiques locales, nom de l’indicateur ; IGN, ADMIN EXPRESS).</li>
+<li>Sous la carte, rédigez un commentaire de trois à cinq lignes : la réponse à la question, en citant des territoires et des valeurs ; la comparaison avec la réponse attendue ; une limite de la carte (choix des classes, taille des territoires, données manquantes).</li>
+<li>Exportez la mise en page au format PDF, avec le nom des membres du groupe.</li>
+</ol>
 
 
 </section>
